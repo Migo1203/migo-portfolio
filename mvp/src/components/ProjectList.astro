@@ -1,0 +1,15 @@
+---
+import { projects, sitePath } from '../site';
+const { eager = false } = Astro.props;
+---
+<div class="project-grid">
+  {projects.map((project, index) => (
+    <article class="project-card">
+      <a class="project-link" href={project.href}>
+        <span class="project-image"><img src={sitePath(project.image)} alt={project.alt} width={project.width} height={project.height} loading={eager && index === 0 ? 'eager' : 'lazy'} decoding="async" /></span>
+        <span class="project-meta"><span class="project-index">{project.id}</span><strong>{project.title}</strong><span class="project-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <p class="project-category">{project.category}</p>
+    </article>
+  ))}
+</div>

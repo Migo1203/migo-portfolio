@@ -1,0 +1,112 @@
+---
+import Site from '../../layouts/Site.astro';
+import XiaoduImage from '../../components/XiaoduImage.astro';
+import { sitePath } from '../../site';
+import '../../styles/xiaodu.css';
+
+const mainImages = ['product', 'portable', 'bluetooth', 'reading', 'playtime', 'button'] as const;
+const posters = ['poster-wide', 'poster-square', 'poster-tall'] as const;
+---
+<Site active="projects" title="小度智能音箱随身版 · Migo" description="小度智能音箱随身版的自主视觉概念案例。展示生活场景、商品图组与多画幅海报。">
+  <main class="xiaodu" id="main" tabindex="-1">
+    <section class="xiaodu-hero" aria-labelledby="xiaodu-title">
+      <img
+        class="xiaodu-hero-scene"
+        src={sitePath('images/xiaodu/hero-desktop-scene.webp')}
+        alt=""
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+      <div class="xiaodu-hero-product">
+        <img
+          src={sitePath('images/xiaodu/hero-front-speaker.webp')}
+          alt="摆放在浅木桌面上的小度智能音箱正面"
+          width="564"
+          height="417"
+        />
+      </div>
+      <div class="xiaodu-hero-copy">
+        <p class="xiaodu-kicker">小度智能音箱随身版</p>
+        <h1 id="xiaodu-title">日常音乐，<br />随手带走。</h1>
+        <p class="xiaodu-lead">自主视觉概念项目 · AI 辅助图像制作</p>
+        <a class="xiaodu-jump" href="#scenes">查看作品<span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="xiaodu-section xiaodu-scenes" id="scenes" aria-labelledby="scenes-title">
+      <div class="wrap">
+        <header class="xiaodu-heading">
+          <h2 id="scenes-title">音乐在日常里。</h2>
+          <p>生活场景</p>
+        </header>
+        <div class="xiaodu-scene-grid">
+          <XiaoduImage name="family" class="xiaodu-scene-lead" sizes="(max-width: 560px) 90vw, 53vw" />
+          <XiaoduImage name="friends" sizes="(max-width: 560px) 90vw, 34vw" />
+          <XiaoduImage name="exercise" sizes="(max-width: 560px) 90vw, 34vw" />
+        </div>
+      </div>
+    </section>
+
+    <section class="xiaodu-section wrap" id="product-images" aria-labelledby="product-images-title">
+      <header class="xiaodu-heading">
+        <h2 id="product-images-title">商品图组</h2>
+        <p>从产品外观，到随行、连接和操作。</p>
+      </header>
+      <div class="xiaodu-product-grid">
+        {mainImages.map((name) => <XiaoduImage name={name} sizes="(max-width: 680px) 44vw, (max-width: 1600px) 30vw, 480px" />)}
+      </div>
+    </section>
+
+    <section class="xiaodu-section xiaodu-posters" id="poster-system" aria-labelledby="poster-title">
+      <div class="wrap">
+        <header class="xiaodu-heading">
+          <h2 id="poster-title">同一主题，三种画幅。</h2>
+          <p>横版、方形与竖版海报</p>
+        </header>
+        <div class="xiaodu-poster-grid">
+          {posters.map((name) => <XiaoduImage name={name} sizes="(max-width: 740px) 90vw, 40vw" />)}
+        </div>
+      </div>
+    </section>
+
+    <div class="xiaodu-return wrap">
+      <a class="text-link" href={sitePath('projects/')}><span aria-hidden="true">←</span> 返回项目档案</a>
+    </div>
+
+    <dialog class="xiaodu-dialog" aria-label="作品大图" data-xiaodu-dialog>
+      <form method="dialog">
+        <button type="submit" autofocus aria-label="关闭大图">关闭 <span aria-hidden="true">×</span></button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </main>
+</Site>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-xiaodu-dialog]');
+  const image = dialog?.querySelector('img');
+  let trigger: HTMLAnchorElement | undefined;
+
+  if (dialog && image) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-xiaodu-image]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+            typeof dialog.showModal !== 'function') return;
+        event.preventDefault();
+        trigger = link;
+        image.alt = link.querySelector('img')?.alt ?? '';
+        image.src = link.href;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+    });
+  }
+</script>

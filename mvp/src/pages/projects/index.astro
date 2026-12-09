@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectList from '../../components/ProjectList.astro';
+---
+<Site active="projects" title="Projects · Migo" description="浏览 Migo 的电商视觉和产品视觉项目。">
+  <main class="wrap page-content" id="main" tabindex="-1">
+    <header class="page-head">
+      <h1 lang="en">Projects<span>.</span></h1>
+      <p>项目档案</p>
+    </header>
+    <ProjectList eager />
+  </main>
+</Site>

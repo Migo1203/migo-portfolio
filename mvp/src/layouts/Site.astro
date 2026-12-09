@@ -1,0 +1,52 @@
+---
+import '../styles/site.css';
+import { sitePath } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: 'home' | 'projects' | 'contact';
+}
+const {
+  title = 'Migo — Visual practice',
+  description = 'Migo 的个人作品集。用设计的眼光观察世界，用创造的方式表达想法。',
+  active,
+} = Astro.props;
+const nav = [
+  { id: 'home', href: '', label: 'Home' },
+  { id: 'projects', href: 'projects/', label: 'Projects' },
+  { id: 'contact', href: 'contact/', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="zh-CN" data-type="portfolio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="page-type" content="portfolio" />
+    <meta name="site-kind" content="creative portfolio" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳转到正文</a>
+    <header class="topbar" id="site-header">
+      <a class="wordmark" href={sitePath('')} aria-label="Migo 首页">migo<span>.</span></a>
+      <nav class="toplinks" aria-label="主导航">
+        {nav.map(({ id, href, label }) => (
+          <a href={sitePath(href)} aria-current={active === id ? 'page' : undefined} data-projects-transition={active === 'home' && id === 'projects' ? '' : undefined} lang="en">{label}</a>
+        ))}
+      </nav>
+    </header>
+    <slot />
+    <footer class="footer wrap" id="site-footer">
+      <a class="wordmark" href={sitePath('')} aria-label="Migo 首页">migo<span>.</span></a>
+      <p lang="en">Think Clearly. Create Differently.</p>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href={sitePath('projects/')}>项目档案 <span aria-hidden="true">→</span></a>
+        <a href={sitePath('contact/')}>联系 Migo <span aria-hidden="true">→</span></a>
+      </nav>
+    </footer>
+  </body>
+</html>

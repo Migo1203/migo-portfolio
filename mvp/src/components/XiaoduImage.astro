@@ -1,0 +1,20 @@
+---
+import { sitePath } from '../site';
+import images from '../xiaodu-images.json';
+
+interface Props {
+  name: keyof typeof images;
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+}
+const { name, sizes, priority = false, class: className } = Astro.props;
+const { width, height, alt } = images[name];
+const full = sitePath(`images/xiaodu/${name}.webp`);
+const small = sitePath(`images/xiaodu/${name}-640.webp`);
+---
+<a class:list={['xiaodu-media', className]} href={full} data-xiaodu-image aria-label={`放大查看：${alt}`}>
+  <img src={small} srcset={`${small} 640w, ${full} ${width}w`} sizes={sizes}
+    width={width} height={height} alt={alt} loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined} decoding="async" />
+</a>

@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import ProjectList from '../components/ProjectList.astro';
+import ProjectsTransition from '../components/ProjectsTransition.astro';
+import '../styles/hero.css';
+import { sitePath } from '../site';
+---
+<Site active="home">
+  <main id="main" tabindex="-1">
+    <Hero />
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <h2 id="about-title" lang="en">Hi, I’m<br />Migo.</h2>
+        <div class="about-copy">
+          <p class="about-intro">我是 Migo，做视觉设计，也用 AI 探索画面的可能性。</p>
+          <div>
+            <h3>我做什么</h3>
+            <p>我做产品与场景视觉，也做海报、Banner 和图文排版。</p>
+          </div>
+          <div>
+            <h3>我怎么做</h3>
+            <p>我先确定画面要传达什么，再找参考、比较不同版本。我会用 AI 尝试图像方案，再根据作品的用途选图、定方向和审稿。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap works" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <h2 id="work-title">精选作品</h2>
+        <a class="text-link" href={sitePath('projects/')}>浏览全部项目 <span aria-hidden="true">↗</span></a>
+      </header>
+      <ProjectList />
+    </section>
+    <section class="contact-teaser wrap" aria-labelledby="contact-teaser-title">
+      <h2 id="contact-teaser-title">联系 Migo</h2>
+      <a class="text-link" href={sitePath('contact/')}>前往联系页 <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <ProjectsTransition />
+</Site>

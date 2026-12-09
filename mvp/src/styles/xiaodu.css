@@ -1,0 +1,127 @@
+.xiaodu {
+  --xiaodu-paper: #f3f1ea;
+  --xiaodu-ink: #24352f;
+  --xiaodu-sage: #91a58e;
+  --xiaodu-mist: #dce8ec;
+  --xiaodu-rule: rgb(36 53 47 / 22%);
+  --xiaodu-gap: clamp(12px, 1.65vw, 26px);
+  background: var(--xiaodu-paper);
+  color: var(--xiaodu-ink);
+  font-family: "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", var(--sans);
+}
+
+.xiaodu a:focus-visible, .xiaodu button:focus-visible { outline: 2px solid var(--xiaodu-ink); outline-offset: 4px; }
+.xiaodu-hero {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  background: #dedbc9;
+}
+.xiaodu-hero-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xiaodu-hero-product {
+  position: absolute;
+  right: 11.5%;
+  bottom: 16.75%;
+  width: 31.5%;
+  isolation: isolate;
+}
+.xiaodu-hero-product::before,
+.xiaodu-hero-product::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.xiaodu-hero-product::before {
+  inset: auto -10% -8% 4%;
+  height: 20%;
+  background: radial-gradient(ellipse, rgb(67 42 22 / 36%), rgb(77 52 33 / 12%) 47%, transparent 72%);
+  transform: translateX(7%) skewX(-18deg);
+}
+.xiaodu-hero-product::after {
+  inset: auto 12% -2% 13%;
+  height: 6%;
+  background: radial-gradient(ellipse, rgb(53 34 21 / 75%), rgb(62 42 27 / 24%) 49%, transparent 73%);
+}
+.xiaodu-hero-product img { display: block; width: 100%; height: auto; }
+.xiaodu-hero-copy {
+  position: absolute;
+  z-index: 1;
+  inset: 24% auto auto 8.5%;
+  max-width: 44%;
+}
+.xiaodu-kicker { margin: 0 0 clamp(12px, 1.8cqw, 30px); font-size: clamp(13px, 1.37cqw, 24px); font-weight: 550; }
+.xiaodu-hero h1 { margin: 0; font-size: clamp(36px, 4.9cqw, 104px); line-height: 1.12; letter-spacing: -.025em; font-weight: 720; }
+.xiaodu-lead { margin: clamp(10px, 1.55cqw, 30px) 0 0; color: #39453b; font-size: clamp(13px, 1.23cqw, 22px); line-height: 1.6; }
+.xiaodu-jump {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: clamp(14px, 1.4cqw, 26px);
+  margin-top: clamp(8px, 1.55cqw, 30px);
+  padding: 0 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: clamp(13px, 1.14cqw, 20px);
+  font-weight: 560;
+}
+.xiaodu-jump span { transition: transform .2s ease; }
+.xiaodu-jump:hover span { transform: translateY(3px); }
+.xiaodu-section { padding-block: clamp(48px, 7vw, 106px); }
+.xiaodu-scenes { background: #e6ebe2; }
+.xiaodu-posters { background: var(--xiaodu-mist); }
+.xiaodu-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; border-top: 1px solid var(--xiaodu-rule); padding-top: 22px; margin-bottom: clamp(22px, 3.75vw, 54px); }
+.xiaodu-heading h2 { font-size: clamp(1.85rem, 4.25vw, 4.4rem); font-weight: 690; line-height: 1.15; letter-spacing: -.05em; margin: 0; }
+.xiaodu-heading p { margin: 0; font-size: clamp(.91rem, 1.2vw, 1.1rem); line-height: 1.6; }
+.xiaodu-media { display: block; overflow: hidden; background: #e5e1d9; cursor: zoom-in; }
+.xiaodu-media img { display: block; width: 100%; height: auto; transition: transform .28s ease; }
+@media (hover: hover) { .xiaodu-media:hover img { transform: scale(1.025); } }
+.xiaodu-scene-grid, .xiaodu-product-grid, .xiaodu-poster-grid { display: grid; gap: var(--xiaodu-gap); }
+.xiaodu-scene-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; }
+.xiaodu-scene-lead { grid-row: span 2; }
+.xiaodu-scene-lead img { height: 100%; object-fit: cover; object-position: center; }
+.xiaodu-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xiaodu-poster-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr) minmax(0, .61fr); align-items: start; }
+.xiaodu-return { padding-block: 22px; }
+
+.xiaodu-dialog { width: min(94vw, 1300px); max-height: 94dvh; padding: 0; border: 0; background: var(--xiaodu-paper); color: var(--xiaodu-ink); }
+.xiaodu-dialog::backdrop { background: rgb(18 29 24 / 85%); }
+.xiaodu-dialog form { display: flex; justify-content: end; padding: 4px 12px; }
+.xiaodu-dialog button { min-height: 44px; padding-inline: 10px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.xiaodu-dialog button span { margin-left: 5px; }
+.xiaodu-dialog img { display: block; width: 100%; height: auto; max-height: calc(94dvh - 52px); object-fit: contain; }
+html:has(.xiaodu-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+@media (max-width: 760px) {
+  .xiaodu-hero {
+    aspect-ratio: auto;
+    min-height: max(620px, calc(100svh - var(--topbar-height)));
+    padding: clamp(42px, 12cqw, 84px) 7% clamp(310px, 82vw, 440px);
+  }
+  .xiaodu-hero-scene { object-position: 65% center; }
+  .xiaodu-hero-copy { position: relative; inset: auto; max-width: none; }
+  .xiaodu-hero h1 { font-size: clamp(38px, 10.6cqw, 66px); }
+  .xiaodu-hero-product { right: 15%; bottom: 14%; width: min(70%, 410px); }
+  .xiaodu-kicker { margin-bottom: 16px; }
+  .xiaodu-lead { margin-top: 16px; font-size: .875rem; }
+}
+@media (max-width: 740px) {
+  .xiaodu-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xiaodu-poster-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) { .xiaodu-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .xiaodu-scene-grid { grid-template-columns: minmax(0, 1fr); }
+  .xiaodu-scene-lead { grid-row: auto; }
+  .xiaodu-scene-lead img { height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xiaodu-hero-copy { animation: hero-in .55s cubic-bezier(.2,.7,.2,1) both; }
+}
+@media (prefers-reduced-motion: reduce) { .xiaodu-media img, .xiaodu-jump span { transition: none; } }
