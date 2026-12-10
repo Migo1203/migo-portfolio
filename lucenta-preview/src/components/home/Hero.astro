@@ -12,9 +12,12 @@ interface Props {
 }
 
 const { work } = Astro.props;
+const hasCoverArtwork = work.some((item) => item.data.coverArtwork);
 
 const years = work.map((item) => item.data.year);
-const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)).slice(2)}` : "";
+const earliest = Math.min(...years);
+const latest = Math.max(...years);
+const span = work.length ? (earliest === latest ? String(latest) : `${earliest}–${latest}`) : "";
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-reel-group>
@@ -48,16 +51,16 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
 
   {
     work.length > 0 && (
-      <div class="showcase mt-[clamp(3rem,6vw,6rem)]" data-expand>
-        <a href={sitePath("projects/")} class="showcase-media" data-reel="1500" aria-label="浏览全部项目">
+      <div id="project-covers" class="showcase mt-[clamp(3rem,6vw,6rem)]" data-expand>
+        <a href={sitePath("projects/")} class:list={["showcase-media", { "showcase-media--artwork": hasCoverArtwork }]} data-reel="1500" aria-label="浏览全部项目">
           {work.map((item, i) => (
             <Image
-              src={item.data.cover}
+              src={item.data.coverArtwork ?? item.data.cover}
               alt=""
               widths={[800, 1400, 2000, 2400]}
               sizes="100vw"
               loading={i === 0 ? "eager" : "lazy"}
-              class="showcase-frame"
+              class:list={["showcase-frame", { "showcase-frame--artwork": item.data.coverArtwork }]}
               data-frame
               data-active={i === 0 ? "" : undefined}
             />
@@ -153,6 +156,28 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
         round calc((1 - var(--p)) * 3rem + var(--radius) * var(--p) * 0)
     );
     will-change: clip-path;
+  }
+
+  #project-covers {
+    scroll-margin-top: var(--header-h);
+  }
+
+  .showcase-media--artwork {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    clip-path: none;
+    border-radius: calc((1 - var(--p)) * 1.5rem);
+    transform: scale(calc(0.82 + var(--p) * 0.18));
+    will-change: transform;
+  }
+
+  .showcase-frame--artwork[data-active] {
+    object-fit: contain;
+    animation: none;
+  }
+
+  .showcase-media:has(.showcase-frame--artwork[data-active]) .showcase-bar {
+    display: none;
   }
 
   .showcase-bar {

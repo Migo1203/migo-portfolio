@@ -117,7 +117,7 @@ const filters = disciplineCounts(work);
     }
 
     .work-grid > :nth-child(3n + 1 of :not([hidden])) :global(.card-media) {
-      aspect-ratio: 21 / 10;
+      aspect-ratio: var(--artwork-ratio, 21 / 10);
     }
 
     .work-grid > :nth-child(3n of :not([hidden])) {

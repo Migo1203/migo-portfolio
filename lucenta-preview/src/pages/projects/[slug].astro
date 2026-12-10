@@ -22,6 +22,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { item, next } = Astro.props as Props;
 const { Content } = await render(item);
 const data = item.data;
+const cover = data.coverArtwork ?? data.cover;
 const ink = data.ink === "light" ? "ink-light" : "ink-dark";
 const nextInk = next.data.ink === "light" ? "ink-light" : "ink-dark";
 const share = await getImage({ src: data.cover, width: 1200 });
@@ -38,7 +39,7 @@ const facts = [
 <BaseLayout
   title={`${data.title}: ${data.headline}`}
   description={data.summary}
-  image={data.cover}
+  image={cover}
   imageAlt={data.coverAlt}
   structuredData={workSchema(item, share.src)}
   headerTone={data.ink === "light" ? "dark" : "light"}
@@ -91,10 +92,10 @@ const facts = [
     <div
       class="media cover-frame"
       data-vt={transitionName(item)}
-      style={`view-transition-name:${transitionName(item)};aspect-ratio:${data.cover.width}/${data.cover.height}`}
+      style={`view-transition-name:${transitionName(item)};aspect-ratio:${cover.width}/${cover.height}`}
     >
       <Image
-        src={data.cover}
+        src={cover}
         alt={data.coverAlt}
         widths={[800, 1400, 2000, 2400]}
         sizes="100vw"

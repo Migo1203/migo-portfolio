@@ -8,7 +8,8 @@ year: 2026
 color: "#242522"
 ink: light
 cover: ./cover.webp
-coverAlt: "一盏无线氛围灯照亮暖色餐桌"
+coverArtwork: ./cover-typeset.webp
+coverAlt: "NED Eric 无线氛围灯电商视觉系统封面。左侧为项目标题，右侧为暖色餐桌上的台灯。"
 featured: true
 order: 1
 ---

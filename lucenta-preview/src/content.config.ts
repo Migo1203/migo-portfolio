@@ -28,6 +28,7 @@ const work = defineCollection({
       /** Text on `color`. Pick whichever of light or dark reads best. */
       ink: z.enum(["light", "dark"]).default("light"),
       cover: image(),
+      coverArtwork: image().optional(),
       coverAlt: z.string(),
       stills: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       results: z

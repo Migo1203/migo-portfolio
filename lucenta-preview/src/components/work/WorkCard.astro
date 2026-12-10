@@ -9,19 +9,23 @@ interface Props {
 }
 
 const { work, eager = false, class: className } = Astro.props;
-const { title, headline, cover, coverAlt, disciplines, year, color } = work.data;
+const { title, headline, cover, coverArtwork, coverAlt, disciplines, year, color } = work.data;
 ---
 
 <article class:list={["work-card group", className]} data-work-item data-disciplines={disciplines.join(" ")} style={`--tint:${color}`}>
   <a href={workHref(work)} class="block">
-    <div class="media card-media" data-vt={transitionName(work)}>
+    <div
+      class="media card-media"
+      data-vt={transitionName(work)}
+      style={coverArtwork && `--artwork-ratio:${coverArtwork.width}/${coverArtwork.height}`}
+    >
       <Image
-        src={cover}
+        src={coverArtwork ?? cover}
         alt={coverAlt}
         widths={[600, 1000, 1600, 2200]}
         sizes="(min-width: 64rem) 50vw, 100vw"
         loading={eager ? "eager" : "lazy"}
-        class="zoom-img"
+        class={coverArtwork ? undefined : "zoom-img"}
       />
     </div>
     <div class="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
@@ -39,7 +43,7 @@ const { title, headline, cover, coverAlt, disciplines, year, color } = work.data
 
 <style>
   .card-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--artwork-ratio, 4 / 3);
     border-radius: var(--radius);
   }
 
