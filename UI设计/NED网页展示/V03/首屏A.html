@@ -681,6 +681,20 @@
       const galleryBar = gallery.querySelector('.works__gallery-bar');
       const listingButton = galleryBar.querySelector('.works__gallery-listing');
       const browse = listing.querySelector('.works-listing__browse');
+      const hostCover = document.documentElement.dataset.siteCover === 'host';
+      if (hostCover) {
+        // Keep the project heading and both view controls outside the changing panels.
+        const switcher = document.createElement('div');
+        switcher.className = 'works__view-switch';
+        switcher.setAttribute('role', 'group');
+        switcher.setAttribute('aria-label', '商品图展示方式');
+        browse.textContent = '八图总览';
+        browse.setAttribute('aria-pressed', 'true');
+        listingButton.setAttribute('aria-pressed', 'false');
+        switcher.append(browse, listingButton);
+        galleryBar.append(switcher);
+        works.prepend(galleryBar);
+      }
       const items = [...gallery.querySelectorAll('.works__item')].map(item => ({
         link: item.querySelector('a'),
         image: item.querySelector('img'),
@@ -725,24 +739,28 @@
         original.href = item.link.href;
       }
 
-      function openListing() {
-        gallery.hidden = true;
-        listing.hidden = false;
+      function setView(isListing) {
+        gallery.hidden = isListing;
+        listing.hidden = !isListing;
+        if (hostCover) {
+          listingButton.setAttribute('aria-pressed', String(isListing));
+          browse.setAttribute('aria-pressed', String(!isListing));
+        } else {
+          (isListing ? title : listingButton).focus({ preventScroll: true });
+          scrollToWorks();
+        }
       }
 
       listingButton.addEventListener('click', () => {
+        if (!listing.hidden) return;
         show(selected);
-        openListing();
-        title.focus({ preventScroll: true });
-        scrollToWorks();
+        setView(true);
       });
       listingButton.hidden = false;
 
       browse.addEventListener('click', () => {
-        listing.hidden = true;
-        gallery.hidden = false;
-        listingButton.focus({ preventScroll: true });
-        scrollToWorks();
+        if (!gallery.hidden) return;
+        setView(false);
       });
       const zoom = works.querySelector('#works-zoom');
       if (typeof zoom.showModal !== 'function') return;
