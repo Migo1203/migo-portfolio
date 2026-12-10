@@ -690,6 +690,7 @@
         switcher.setAttribute('aria-label', '商品图展示方式');
         browse.textContent = '八图总览';
         browse.setAttribute('aria-pressed', 'true');
+        browse.setAttribute('aria-controls', gallery.id);
         listingButton.setAttribute('aria-pressed', 'false');
         switcher.append(browse, listingButton);
         galleryBar.append(switcher);
@@ -707,6 +708,7 @@
       const original = listing.querySelector('.works-listing__original');
       const mainTrigger = listing.querySelector('.works-listing__main-trigger');
       let selected = 0;
+      if (hostCover) mainTrigger.setAttribute('aria-haspopup', 'dialog');
 
       const choices = items.map((item, index) => {
         const button = document.createElement('button');
@@ -737,6 +739,7 @@
         image.alt = item.image.alt;
         image.src = item.link.href;
         original.href = item.link.href;
+        if (hostCover) mainTrigger.setAttribute('aria-label', `放大查看${item.title}`);
       }
 
       function setView(isListing) {
@@ -756,6 +759,7 @@
         show(selected);
         setView(true);
       });
+      if (hostCover) show(selected);
       listingButton.hidden = false;
 
       browse.addEventListener('click', () => {
@@ -791,6 +795,20 @@
         zoomCount.textContent = `${zoomIndex + 1} / ${items.length}`;
       }
 
+      function openZoom(index, trigger) {
+        zoomTrigger = trigger;
+        const restoreY = embedded ? parent.scrollY : null;
+        if (hostCover && frameElement) {
+          // Position the dialog within the host viewport before native focus runs.
+          const style = document.documentElement.style;
+          style.setProperty('--ned-viewer-height', `${parent.innerHeight}px`);
+          style.setProperty('--ned-viewer-center', `${parent.innerHeight / 2 - frameElement.getBoundingClientRect().top}px`);
+        }
+        showZoom(index);
+        zoom.showModal();
+        notifyViewer(true, restoreY);
+      }
+
       items.forEach((item, index) => {
         item.link.classList.add('works__gallery-choice');
         item.link.setAttribute('aria-label', `放大查看${item.title}`);
@@ -798,20 +816,10 @@
         item.link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          zoomTrigger = item.link;
-          const restoreY = embedded ? parent.scrollY : null;
-          showZoom(index);
-          zoom.showModal();
-          notifyViewer(true, restoreY);
+          openZoom(index, item.link);
         });
       });
-      mainTrigger.addEventListener('click', () => {
-        zoomTrigger = mainTrigger;
-        const restoreY = embedded ? parent.scrollY : null;
-        showZoom(selected);
-        zoom.showModal();
-        notifyViewer(true, restoreY);
-      });
+      mainTrigger.addEventListener('click', () => openZoom(selected, mainTrigger));
       const stepZoom = step => showZoom(zoomIndex + step);
       zoom.querySelector('.works-zoom__previous').addEventListener('click', () => stepZoom(-1));
       zoom.querySelector('.works-zoom__next').addEventListener('click', () => stepZoom(1));

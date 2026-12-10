@@ -5,12 +5,14 @@ import { nedCasePath } from "@/lib/ned-case";
 const caseUrl = `${nedCasePath}?embed=site&cover=host`;
 ---
 
-<section aria-label="NED V03 完整展示">
+<section class="ned-case" aria-label="NED V03 完整展示">
   <iframe class="ned-frame" id="ned-frame" src={caseUrl} title="NED Eric 无线氛围灯｜V03 完整案例"></iframe>
   <div class="shell py-10"><a class="link-under font-semibold" href={sitePath("projects/")}>← 返回项目档案</a></div>
 </section>
 
 <style>
+  /* Switching views resizes the frame. Keep the outer scroll position instead of anchoring to that resize. */
+  .ned-case { overflow-anchor: none; }
   .ned-frame { display: block; width: 100%; height: 100vh; border: 0; background: #080808; }
 </style>
 
@@ -22,6 +24,18 @@ const caseUrl = `${nedCasePath}?embed=site&cover=host`;
     if (!frame) return;
     window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + top), behavior });
   }
+
+  function syncViewerViewport() {
+    const caseDocument = frame?.contentDocument;
+    if (!frame || !caseDocument?.querySelector('#works-zoom[open]')) return;
+    const style = caseDocument.documentElement.style;
+    style.setProperty('--ned-viewer-height', `${innerHeight}px`);
+    style.setProperty('--ned-viewer-center', `${innerHeight / 2 - frame.getBoundingClientRect().top}px`);
+  }
+
+  window.addEventListener('resize', syncViewerViewport);
+  if (frame) new ResizeObserver(syncViewerViewport).observe(frame);
+  window.addEventListener('scroll', syncViewerViewport, { passive: true });
 
   const worksLink = document.querySelector<HTMLAnchorElement>('[data-ned-works-link]');
   worksLink?.addEventListener('click', (event) => {
@@ -42,15 +56,19 @@ const caseUrl = `${nedCasePath}?embed=site&cover=host`;
     const { type, height, top, open, restoreY } = event.data;
 
     if (type === 'ned-v03-embed-height' && Number.isFinite(height) && height > 0) {
-      frame.style.height = `${Math.ceil(height)}px`;
+      const frameHeight = `${Math.ceil(height)}px`;
+      if (frame.style.height !== frameHeight) {
+        frame.style.height = frameHeight;
+        syncViewerViewport();
+      }
     }
     if (type === 'ned-v03-scroll' && Number.isFinite(top)) {
       scrollInCase(top - 16, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
     }
     if (type === 'ned-v03-viewer') {
-      if (open && Number.isFinite(top) && Number.isFinite(height)) {
+      if (open) {
         viewerScroll ??= Number.isFinite(restoreY) ? restoreY : scrollY;
-        scrollInCase(top + height / 2 - innerHeight / 2, 'instant');
+        syncViewerViewport();
       } else if (!open && viewerScroll !== undefined) {
         window.scrollTo({ top: viewerScroll, behavior: 'instant' });
         viewerScroll = undefined;
