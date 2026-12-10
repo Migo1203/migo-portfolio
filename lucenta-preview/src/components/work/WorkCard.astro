@@ -22,8 +22,9 @@ const { title, headline, cover, coverArtwork, coverAlt, disciplines, year, color
       <Image
         src={coverArtwork ?? cover}
         alt={coverAlt}
-        widths={[600, 1000, 1600, 2200]}
-        sizes="(min-width: 64rem) 50vw, 100vw"
+        widths={coverArtwork ? [640, 960, 1280, 1600, 2000, 2560, 3200] : [600, 1000, 1600, 2200]}
+        sizes={coverArtwork ? "(min-width: 110rem) 105rem, 100vw" : "(min-width: 64rem) 50vw, 100vw"}
+        quality={coverArtwork ? 92 : undefined}
         loading={eager ? "eager" : "lazy"}
         class={coverArtwork ? undefined : "zoom-img"}
       />

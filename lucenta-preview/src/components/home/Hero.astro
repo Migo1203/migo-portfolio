@@ -52,30 +52,33 @@ const span = work.length ? (earliest === latest ? String(latest) : `${earliest}�
   {
     work.length > 0 && (
       <div id="project-covers" class="showcase mt-[clamp(3rem,6vw,6rem)]" data-expand>
-        <a href={sitePath("projects/")} class:list={["showcase-media", { "showcase-media--artwork": hasCoverArtwork }]} data-reel="1500" aria-label="浏览全部项目">
-          {work.map((item, i) => (
-            <Image
-              src={item.data.coverArtwork ?? item.data.cover}
-              alt=""
-              widths={[800, 1400, 2000, 2400]}
-              sizes="100vw"
-              loading={i === 0 ? "eager" : "lazy"}
-              class:list={["showcase-frame", { "showcase-frame--artwork": item.data.coverArtwork }]}
-              data-frame
-              data-active={i === 0 ? "" : undefined}
-            />
-          ))}
-          <span class="showcase-bar">
-            <span class="meta text-white/80">精选作品 {span}</span>
-            <span class="showcase-labels display display-sm">
-              {work.map((item, i) => (
-                <span data-frame-label data-active={i === 0 ? "" : undefined}>
-                  {item.data.title} <span class="subhead text-white/75">{item.data.headline}</span>
-                </span>
-              ))}
+        <div class:list={{ "showcase-stage": hasCoverArtwork }}>
+          <a href={sitePath("projects/")} class:list={["showcase-media", { "showcase-media--artwork": hasCoverArtwork }]} data-reel="1500" aria-label="浏览全部项目">
+            {work.map((item, i) => (
+              <Image
+                src={item.data.coverArtwork ?? item.data.cover}
+                alt=""
+                widths={item.data.coverArtwork ? [640, 960, 1280, 1600, 2000, 2560, 3200] : [800, 1400, 2000, 2400]}
+                quality={item.data.coverArtwork ? 92 : undefined}
+                sizes="100vw"
+                loading={i === 0 ? "eager" : "lazy"}
+                class:list={["showcase-frame", { "showcase-frame--artwork": item.data.coverArtwork }]}
+                data-frame
+                data-active={i === 0 ? "" : undefined}
+              />
+            ))}
+            <span class="showcase-bar">
+              <span class="meta text-white/80">精选作品 {span}</span>
+              <span class="showcase-labels display display-sm">
+                {work.map((item, i) => (
+                  <span data-frame-label data-active={i === 0 ? "" : undefined}>
+                    {item.data.title} <span class="subhead text-white/75">{item.data.headline}</span>
+                  </span>
+                ))}
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
+        </div>
         <div class="shell reel-controls"><button type="button" class="chip chip-sm" data-reel-toggle hidden>暂停轮换</button></div>
       </div>
     )
@@ -162,18 +165,39 @@ const span = work.length ? (earliest === latest ? String(latest) : `${earliest}�
     scroll-margin-top: var(--header-h);
   }
 
+  .showcase-stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+  }
+
   .showcase-media--artwork {
+    width: calc(100% - (1 - var(--p)) * 2 * (var(--gutter) + 9vw));
     height: auto;
     aspect-ratio: 16 / 9;
     clip-path: none;
     border-radius: calc((1 - var(--p)) * 1.5rem);
-    transform: scale(calc(0.82 + var(--p) * 0.18));
-    will-change: transform;
+    will-change: auto;
+  }
+
+  .showcase-media:has(.showcase-frame--artwork[data-active]) {
+    background: var(--paper);
   }
 
   .showcase-frame--artwork[data-active] {
     object-fit: contain;
-    animation: none;
+    animation: artwork-frame-in 1.1s var(--ease-out-expo) both;
+  }
+
+  @keyframes artwork-frame-in {
+    from {
+      opacity: 0.65;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .showcase-media:has(.showcase-frame--artwork[data-active]) .showcase-bar {

@@ -35,7 +35,8 @@ const { work } = Astro.props;
               <Image
                 src={item.data.coverArtwork ?? item.data.cover}
                 alt={item.data.coverAlt}
-                widths={[800, 1400, 2000, 2400]}
+                widths={item.data.coverArtwork ? [640, 960, 1280, 1600, 2000, 2560, 3200] : [800, 1400, 2000, 2400]}
+                quality={item.data.coverArtwork ? 92 : undefined}
                 sizes="(min-width: 110rem) 105rem, 95vw"
                 class={item.data.coverArtwork ? undefined : "zoom-img"}
               />
