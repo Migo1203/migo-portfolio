@@ -6,8 +6,10 @@
   <title>Eric Lamp · NED V03 首屏 A</title>
   <script>
     document.documentElement.classList.add('hero-motion');
-    if (new URLSearchParams(location.search).get('embed') === 'site') {
+    const params = new URLSearchParams(location.search);
+    if (params.get('embed') === 'site') {
       document.documentElement.dataset.siteEmbed = 'true';
+      if (params.get('cover') === 'host') document.documentElement.dataset.siteCover = 'host';
     }
   </script>
   <link rel="stylesheet" href="首屏.css">

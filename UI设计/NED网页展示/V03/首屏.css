@@ -865,7 +865,8 @@ body:has(.works-zoom[open]) { overflow: hidden; }
   .hero__category { max-width: 15rem; }
 }
 
-html[data-site-embed="true"] .review-bar { display: none; }
+html[data-site-embed="true"] .review-bar,
+html[data-site-cover="host"] .hero { display: none; }
 html[data-site-embed="true"] .hero { min-height: max(38vw, 36rem); }
 html[data-site-embed="true"] .case-background { min-block-size: 0; }
 @media (max-width: 40em) {

@@ -1,6 +1,8 @@
 ---
 import { sitePath } from "@/lib/site-path";
-const caseUrl = sitePath("UI设计/NED网页展示/V03/首屏A.html?embed=site");
+import { nedCasePath } from "@/lib/ned-case";
+
+const caseUrl = `${nedCasePath}?embed=site&cover=host`;
 ---
 
 <section aria-label="NED V03 完整展示">
@@ -20,6 +22,21 @@ const caseUrl = sitePath("UI设计/NED网页展示/V03/首屏A.html?embed=site")
     if (!frame) return;
     window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + top), behavior });
   }
+
+  const worksLink = document.querySelector<HTMLAnchorElement>('[data-ned-works-link]');
+  worksLink?.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const works = frame?.contentDocument?.querySelector<HTMLElement>('#works');
+    if (!works) return;
+
+    event.preventDefault();
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const offset = (header?.offsetHeight ?? 0) + 16;
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    works.tabIndex = -1;
+    works.focus({ preventScroll: true });
+    scrollInCase(works.getBoundingClientRect().top - offset, behavior);
+  });
 
   window.addEventListener('message', (event) => {
     if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow || !event.data) return;

@@ -10,6 +10,7 @@ import { outbound } from "@/lib/links";
 import { workSchema } from "@/lib/schema";
 import { sitePath } from "@/lib/site-path";
 import NedCase from "@/components/work/NedCase.astro";
+import { nedCasePath } from "@/lib/ned-case";
 import { disciplineLabel, getWork, nextWork, transitionName, workHref } from "@/lib/work";
 
 export const getStaticPaths = (async () => {
@@ -89,20 +90,30 @@ const facts = [
   </header>
 
   <div class="case-cover" style={`--tint:${data.color}`}>
-    <div
-      class="media cover-frame"
-      data-vt={transitionName(item)}
-      style={`view-transition-name:${transitionName(item)};aspect-ratio:${cover.width}/${cover.height}`}
-    >
-      <Image
-        src={cover}
-        alt={data.coverAlt}
-        widths={data.coverArtwork ? [640, 960, 1280, 1600, 2000, 2560, 3200] : [800, 1400, 2000, 2400]}
-        sizes="100vw"
-        quality={data.coverArtwork ? 92 : undefined}
-        loading="eager"
-        fetchpriority="high"
-      />
+    <div class="case-cover__inner">
+      <div
+        class="media cover-frame"
+        data-vt={transitionName(item)}
+        style={`view-transition-name:${transitionName(item)};aspect-ratio:${cover.width}/${cover.height}`}
+      >
+        <Image
+          src={cover}
+          alt={data.coverAlt}
+          widths={data.coverArtwork ? [640, 960, 1280, 1600, 2000, 2560, 3200] : [800, 1400, 2000, 2400]}
+          sizes="100vw"
+          quality={data.coverArtwork ? 92 : undefined}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      {
+        item.id === "ned" && (
+          <a class="cover-action" href={`${nedCasePath}#works`} data-ned-works-link>
+            <span>查看作品展示</span>
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+        )
+      }
     </div>
   </div>
 
@@ -227,8 +238,44 @@ const facts = [
     padding-inline: var(--gutter);
   }
 
+  .case-cover__inner {
+    position: relative;
+  }
+
   .cover-frame {
     border-radius: var(--radius);
+  }
+
+  .cover-action {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+    color: var(--tint);
+    font-size: clamp(0.875rem, 1.1vw, 1.125rem);
+    font-weight: 500;
+  }
+
+  .cover-action::after {
+    position: absolute;
+    inset: auto 0 0.3rem;
+    border-bottom: 1px solid currentColor;
+    opacity: 0.55;
+    content: "";
+  }
+
+  .cover-action:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  @media (min-width: 48rem) {
+    .cover-action {
+      position: absolute;
+      inset: 70% auto auto 5.125%;
+      margin-top: 0;
+    }
   }
 
   .case-prose :global(h2:first-child) {
