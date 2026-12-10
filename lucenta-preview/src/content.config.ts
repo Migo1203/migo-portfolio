@@ -25,7 +25,9 @@ const work = defineCollection({
       location: z.string().optional(),
       /** The project's own colour: the page header and the hover wash on cards. */
       color: hex,
-      /** Text on `color`. Pick whichever of light or dark reads best. */
+      /** Optional background for the detail page header and cover surround. */
+      headerColor: hex.optional(),
+      /** Text tone on the project surfaces. Pick whichever of light or dark reads best. */
       ink: z.enum(["light", "dark"]).default("light"),
       cover: image(),
       coverArtwork: image().optional(),

@@ -6,6 +6,7 @@ disciplines: [product]
 sector: "自主视觉概念项目"
 year: 2026
 color: "#E7DECB"
+headerColor: "#DCE8EC"
 ink: dark
 cover: ./hero.webp
 coverAlt: "窗边桌面上的小度智能音箱"

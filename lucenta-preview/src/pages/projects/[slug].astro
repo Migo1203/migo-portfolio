@@ -23,6 +23,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { item, next } = Astro.props as Props;
 const { Content } = await render(item);
 const data = item.data;
+const headerColor = data.headerColor ?? data.color;
 const cover = data.coverArtwork ?? data.cover;
 const ink = data.ink === "light" ? "ink-light" : "ink-dark";
 const nextInk = next.data.ink === "light" ? "ink-light" : "ink-dark";
@@ -44,9 +45,9 @@ const facts = [
   imageAlt={data.coverAlt}
   structuredData={workSchema(item, share.src)}
   headerTone={data.ink === "light" ? "dark" : "light"}
-  headerSurface={data.color}
+  headerSurface={headerColor}
 >
-  <header class:list={["on-tint case-head", ink]} style={`--tint:${data.color}`}>
+  <header class:list={["on-tint case-head", ink]} style={`--tint:${headerColor}`}>
     <div class="shell pt-[calc(var(--header-h)+clamp(2rem,5vw,4.5rem))]">
       <a href={sitePath("projects/")} class="rise inline-flex items-center gap-2 font-medium">
         <Icon name="arrow-left" class="size-4" />
@@ -89,7 +90,7 @@ const facts = [
     </div>
   </header>
 
-  <div class="case-cover" style={`--tint:${data.color}`}>
+  <div class="case-cover" style={`--tint:${headerColor}`}>
     <div class="case-cover__inner">
       <div
         class="media cover-frame"
