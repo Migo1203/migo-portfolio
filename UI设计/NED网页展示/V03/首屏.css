@@ -1018,6 +1018,8 @@ html[data-site-embed="true"] .works__item figcaption { padding-top: .5rem; }
 
 
 /* Lucenta owns the cover and lays out both product views within one case grid. */
+/* The host measures this document and owns vertical scrolling. */
+html[data-site-cover="host"] { overflow: hidden; }
 html[data-site-cover="host"] .works,
 html[data-site-cover="host"] .works:has(> .works__gallery:not([hidden])) {
   display: block;
