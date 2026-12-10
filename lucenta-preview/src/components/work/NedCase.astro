@@ -30,12 +30,11 @@ const caseUrl = `${nedCasePath}?embed=site&cover=host`;
     if (!works) return;
 
     event.preventDefault();
-    const header = document.querySelector<HTMLElement>('[data-header]');
-    const offset = (header?.offsetHeight ?? 0) + 16;
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     works.tabIndex = -1;
     works.focus({ preventScroll: true });
-    scrollInCase(works.getBoundingClientRect().top - offset, behavior);
+    // The fixed header retracts when scrolling down to this full-width section.
+    scrollInCase(works.getBoundingClientRect().top, behavior);
   });
 
   window.addEventListener('message', (event) => {
