@@ -1,0 +1,17 @@
+---
+import Hero from "@/components/home/Hero.astro";
+import Manifesto from "@/components/home/Manifesto.astro";
+import WorkStack from "@/components/home/WorkStack.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { selectedWork } from "@/config/home";
+import { featuredWork, getWork } from "@/lib/work";
+
+const work = await getWork();
+const featured = featuredWork(work).slice(0, selectedWork.limit);
+---
+
+<BaseLayout>
+  <Hero work={featured} />
+  <Manifesto />
+  <WorkStack work={featured} />
+</BaseLayout>

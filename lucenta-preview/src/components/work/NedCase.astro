@@ -1,0 +1,44 @@
+---
+import { sitePath } from "@/lib/site-path";
+const caseUrl = sitePath("UI设计/NED网页展示/V03/首屏A.html?embed=site");
+---
+
+<section aria-label="NED V03 完整展示">
+  <iframe class="ned-frame" id="ned-frame" src={caseUrl} title="NED Eric 无线氛围灯｜V03 完整案例"></iframe>
+  <div class="shell py-10"><a class="link-under font-semibold" href={sitePath("projects/")}>← 返回项目档案</a></div>
+</section>
+
+<style>
+  .ned-frame { display: block; width: 100%; height: 100vh; border: 0; background: #080808; }
+</style>
+
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('#ned-frame');
+  let viewerScroll: number | undefined;
+
+  function scrollInCase(top: number, behavior: ScrollBehavior) {
+    if (!frame) return;
+    window.scrollTo({ top: Math.max(0, frame.getBoundingClientRect().top + scrollY + top), behavior });
+  }
+
+  window.addEventListener('message', (event) => {
+    if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow || !event.data) return;
+    const { type, height, top, open, restoreY } = event.data;
+
+    if (type === 'ned-v03-embed-height' && Number.isFinite(height) && height > 0) {
+      frame.style.height = `${Math.ceil(height)}px`;
+    }
+    if (type === 'ned-v03-scroll' && Number.isFinite(top)) {
+      scrollInCase(top - 16, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+    }
+    if (type === 'ned-v03-viewer') {
+      if (open && Number.isFinite(top) && Number.isFinite(height)) {
+        viewerScroll ??= Number.isFinite(restoreY) ? restoreY : scrollY;
+        scrollInCase(top + height / 2 - innerHeight / 2, 'instant');
+      } else if (!open && viewerScroll !== undefined) {
+        window.scrollTo({ top: viewerScroll, behavior: 'instant' });
+        viewerScroll = undefined;
+      }
+    }
+  });
+</script>
