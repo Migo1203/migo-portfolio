@@ -17,3 +17,24 @@ export const manifesto = {
     },
   ],
 };
+
+export const capabilities = [
+  {
+    key: "product-scenes",
+    title: "产品与场景视觉",
+    summary: "用居家、聚会与外出场景，展示产品在日常中的样子。",
+    project: "xiaodu",
+  },
+  {
+    key: "ecommerce",
+    title: "电商图文",
+    summary: "从商品图到 Listing 和 A+，按读者需要组织产品信息。",
+    project: "ned",
+  },
+  {
+    key: "posters",
+    title: "海报与 Banner",
+    summary: "把同一视觉主题延展到横版、方形与竖版画幅。",
+    project: "xiaodu",
+  },
+];

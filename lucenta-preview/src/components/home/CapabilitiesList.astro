@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import SectionHead from "@/components/ui/SectionHead.astro";
+import { capabilities } from "@/config/home";
+import { pad } from "@/lib/format";
+import { sitePath } from "@/lib/site-path";
+import { workHref, type Work } from "@/lib/work";
+
+interface Props {
+  work: Work[];
+}
+
+const { work } = Astro.props;
+const byId = new Map(work.map((item) => [item.id, item]));
+const rows = capabilities.flatMap((capability) => {
+  const project = byId.get(capability.project);
+  return project ? [{ ...capability, href: workHref(project), cover: project.data.cover }] : [];
+});
+---
+
+<section id="capabilities" class="on-ink section relative" aria-labelledby="capabilities-title" data-follow>
+  <div class="shell">
+    <SectionHead id="capabilities-title" title="能力范围" link={{ label: "查看全部项目", href: sitePath("projects/") }} />
+    <ul class="mt-[clamp(2.5rem,5vw,4.5rem)] border-t border-line">
+      {
+        rows.map((capability, index) => (
+          <li class="border-b border-line">
+            <a href={capability.href} class="capability-row group" data-follow-key={capability.key}>
+              <span class="meta pt-[0.4em]">{pad(index + 1)}</span>
+              <span class="display display-lg capability-title">{capability.title}</span>
+              <span class="capability-summary text-mute">{capability.summary}</span>
+              <span class="arrow-circle capability-arrow" aria-hidden="true">
+                <Icon name="arrow-up-right" class="size-5" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="follow-float" data-follow-float aria-hidden="true">
+    {rows.map((capability) => capability.cover && <Image src={capability.cover} alt="" widths={[480, 800]} sizes="24rem" data-follow-image={capability.key} />)}
+  </div>
+</section>
+
+<style>
+  .capability-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    align-items: start;
+    gap: 0.5rem 1.25rem;
+    padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+  }
+
+  .capability-title {
+    transition:
+      transform 0.7s var(--ease-out-expo),
+      color 0.4s;
+  }
+
+  .capability-summary {
+    grid-column: 2;
+    max-width: 30ch;
+  }
+
+  .capability-arrow {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  @media (min-width: 64rem) {
+    .capability-row {
+      grid-template-columns: 4rem 1fr 22rem auto;
+      align-items: center;
+    }
+
+    .capability-summary {
+      grid-column: 3;
+    }
+
+    .capability-arrow {
+      grid-column: 4;
+    }
+  }
+
+  .capability-row:is(:hover, :focus-visible) .capability-title {
+    transform: translateX(clamp(0.5rem, 2vw, 2rem));
+    color: var(--signal);
+  }
+
+  .capability-row:is(:hover, :focus-visible) .capability-arrow {
+    background: var(--signal);
+    color: #0d0d0c;
+    box-shadow: none;
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capability-row:is(:hover, :focus-visible) :is(.capability-title, .capability-arrow) {
+      transform: none;
+    }
+  }
+</style>

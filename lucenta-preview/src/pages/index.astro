@@ -1,4 +1,5 @@
 ---
+import CapabilitiesList from "@/components/home/CapabilitiesList.astro";
 import Hero from "@/components/home/Hero.astro";
 import Manifesto from "@/components/home/Manifesto.astro";
 import WorkStack from "@/components/home/WorkStack.astro";
@@ -14,4 +15,5 @@ const featured = featuredWork(work).slice(0, selectedWork.limit);
   <Hero work={featured} />
   <Manifesto />
   <WorkStack work={featured} />
+  <CapabilitiesList work={work} />
 </BaseLayout>
