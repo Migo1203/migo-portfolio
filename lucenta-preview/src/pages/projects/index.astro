@@ -64,7 +64,7 @@ const filters = disciplineCounts(work);
         }
       </ul>
       <div class="follow-float" data-follow-float aria-hidden="true">
-        {work.map((item) => <Image src={item.data.cover} alt="" widths={[480, 800]} sizes="24rem" data-follow-image={item.id} />)}
+        {work.map((item) => <Image src={item.data.coverArtwork ?? item.data.cover} alt="" widths={[480, 800]} sizes="24rem" data-follow-image={item.id} />)}
       </div>
     </div>
 

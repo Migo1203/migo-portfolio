@@ -15,7 +15,7 @@ const { work } = Astro.props;
 const byId = new Map(work.map((item) => [item.id, item]));
 const rows = capabilities.flatMap((capability) => {
   const project = byId.get(capability.project);
-  return project ? [{ ...capability, href: workHref(project), cover: project.data.cover }] : [];
+  return project ? [{ ...capability, href: workHref(project), cover: project.data.coverArtwork ?? project.data.cover }] : [];
 });
 ---
 
