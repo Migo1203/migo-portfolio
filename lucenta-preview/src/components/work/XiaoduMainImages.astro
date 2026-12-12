@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from "astro:assets";
 import Icon from "@/components/ui/Icon.astro";
+import XiaoduChapterHeading from "./XiaoduChapterHeading.astro";
 import product from "@/content/work/xiaodu/product.webp";
 import portable from "@/content/work/xiaodu/portable.webp";
 import bluetooth from "@/content/work/xiaodu/bluetooth.webp";
@@ -29,7 +30,7 @@ const gallery = await Promise.all(
 
 <section class="shell xiaodu-main" id="xiaodu-main-images" aria-labelledby="xiaodu-main-title">
   <header class="chapter-head">
-    <h2 id="xiaodu-main-title" class="display display-sm">主图展示</h2>
+    <XiaoduChapterHeading id="xiaodu-main-title" label="01 / Main Images" title="主图展示" />
   </header>
   <ol class="main-grid" role="list">
     {gallery.map(({ src, label, full, note }, index) => (

@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import XiaoduChapterHeading from "./XiaoduChapterHeading.astro";
 import partOne from "@/content/work/xiaodu/detail-part-01.webp";
 import partTwo from "@/content/work/xiaodu/detail-part-02.webp";
 import phonePreview from "@/content/work/xiaodu/detail-phone-preview.webp";
@@ -13,10 +14,7 @@ const parts = [
 <section class="shell detail-chapter" id="xiaodu-detail-pages" aria-labelledby="xiaodu-detail-title">
   <header class="detail-intro">
     <div>
-      <p class="meta detail-kicker">03 / Product Detail</p>
-      <h2 class="display display-lg" id="xiaodu-detail-title">详情页设计</h2>
-      <p class="detail-project">小度智能音箱随身版</p>
-      <p class="detail-context">自主视觉概念项目 · 2026</p>
+      <XiaoduChapterHeading id="xiaodu-detail-title" label="02 / Product Detail" title="详情页设计" />
       <p class="detail-description">向下滚动，浏览完整详情页。</p>
     </div>
     <figure class="phone-preview">
@@ -57,36 +55,9 @@ const parts = [
     border-block: 1px solid var(--line);
   }
 
-  .detail-kicker {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    color: var(--detail-mute);
-  }
-
-  .detail-kicker::before {
-    content: "";
-    inline-size: 0.5rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #84988a;
-  }
-
-  .detail-project {
-    margin-top: 1rem;
-    font-size: clamp(1.125rem, 2vw, 1.6rem);
-    font-weight: 700;
-  }
-
-  .detail-context,
   .detail-description,
   .phone-preview figcaption {
     color: var(--detail-mute);
-  }
-
-  .detail-context {
-    margin-top: 0.375rem;
   }
 
   .detail-description {
