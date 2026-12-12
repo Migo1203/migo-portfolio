@@ -1,0 +1,236 @@
+---
+import { Image, getImage } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import product from "@/content/work/xiaodu/product.webp";
+import portable from "@/content/work/xiaodu/portable.webp";
+import bluetooth from "@/content/work/xiaodu/bluetooth.webp";
+import reading from "@/content/work/xiaodu/reading.webp";
+import playtime from "@/content/work/xiaodu/playtime.webp";
+import button from "@/content/work/xiaodu/button.webp";
+import details from "@/content/work/xiaodu/details.webp";
+
+const images = [
+  { src: product, label: "产品识别" },
+  { src: portable, label: "轻巧便携" },
+  { src: bluetooth, label: "手机蓝牙连接" },
+  { src: reading, label: "居家阅读" },
+  { src: playtime, label: "播放时长" },
+  { src: button, label: "按键调用助手" },
+  { src: details, label: "外观细节", note: "图中充电接口类型待核实。" },
+];
+const gallery = await Promise.all(
+  images.map(async (image, index) => ({
+    ...image,
+    label: `主图 ${String(index + 1).padStart(2, "0")} · ${image.label}`,
+    full: (await getImage({ src: image.src, format: "webp", quality: 94 })).src,
+  })),
+);
+---
+
+<section class="shell xiaodu-main" id="xiaodu-main-images" aria-labelledby="xiaodu-main-title">
+  <header class="chapter-head">
+    <h2 id="xiaodu-main-title" class="display display-sm">主图展示</h2>
+  </header>
+  <ol class="main-grid" role="list">
+    {gallery.map(({ src, label, full, note }, index) => (
+      <li class:list={["main-item", { "main-item--lead": index === 0 }]}>
+        <p class="main-label">{label}</p>
+        <a
+          class="main-link"
+          href={full}
+          aria-label={`查看大图：${label}`}
+          aria-describedby={note ? "xiaodu-detail-note" : undefined}
+          data-xiaodu-image
+          data-image-label={label}
+          data-image-note={note}
+        >
+          <div class="media main-frame">
+            <Image
+              src={src}
+              alt=""
+              class="zoom-img"
+              widths={[360, 540, 780, 1080, 1254]}
+              sizes={index === 0
+                ? "(min-width: 65rem) 50rem, calc(100vw - 2rem)"
+                : "(min-width: 64rem) 30vw, (min-width: 23rem) 45vw, calc(100vw - 2rem)"}
+              quality={92}
+              loading="lazy"
+            />
+            <span class="zoom-mark" aria-hidden="true"><Icon name="arrow-up-right" class="size-4" /></span>
+          </div>
+        </a>
+        {note && <p class="main-note" id="xiaodu-detail-note">{note}</p>}
+      </li>
+    ))}
+  </ol>
+
+  <dialog class="main-dialog" aria-labelledby="xiaodu-viewer-title" data-xiaodu-viewer>
+    <div class="viewer-head">
+      <h3 id="xiaodu-viewer-title"></h3>
+      <form method="dialog">
+        <button class="viewer-close" type="submit" aria-label="关闭大图" autofocus><Icon name="x" class="size-5" /></button>
+      </form>
+    </div>
+    <img alt="" width="1254" height="1254" />
+    <p class="main-note" data-viewer-note hidden></p>
+  </dialog>
+</section>
+
+<script>
+  const gallery = document.querySelector("#xiaodu-main-images");
+  const viewer = gallery?.querySelector<HTMLDialogElement>("[data-xiaodu-viewer]");
+  const heading = viewer?.querySelector("h3");
+  const image = viewer?.querySelector("img");
+  const note = viewer?.querySelector<HTMLElement>("[data-viewer-note]");
+  let opener: HTMLAnchorElement | undefined;
+
+  if (gallery && viewer && heading && image && note && typeof viewer.showModal === "function") {
+    for (const link of gallery.querySelectorAll<HTMLAnchorElement>("[data-xiaodu-image]")) {
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        heading.textContent = link.dataset.imageLabel ?? "主图大图";
+        note.textContent = link.dataset.imageNote ?? "";
+        note.hidden = !note.textContent;
+        image.src = link.href;
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      image.removeAttribute("src");
+      opener?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .xiaodu-main {
+    padding-block-end: clamp(4rem, 9vw, 9rem);
+  }
+
+  .chapter-head {
+    border-top: 1px solid var(--line);
+    padding-block: 1.25rem clamp(1.75rem, 5vw, 4rem);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3.75rem) clamp(0.75rem, 1.8vw, 1.75rem);
+  }
+
+  .main-item--lead {
+    grid-column: 1 / -1;
+    width: min(100%, 50rem);
+    justify-self: center;
+  }
+
+  .main-link {
+    display: block;
+    cursor: zoom-in;
+    border-radius: var(--radius);
+  }
+
+  .main-frame {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+
+  .main-frame img {
+    object-fit: contain;
+  }
+
+  .zoom-mark {
+    position: absolute;
+    inset: auto 0.65rem 0.65rem auto;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .main-label {
+    margin-bottom: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .main-note {
+    color: var(--mute);
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+  }
+
+  .main-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(calc(100% - 1.5rem), 55rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(0.75rem, 2vw, 1.375rem);
+  }
+
+  .main-dialog::backdrop {
+    background: rgb(13 13 12 / 0.78);
+  }
+
+  .main-dialog img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: calc(100dvh - 9rem);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .viewer-head h3 {
+    font-size: clamp(1rem, 2vw, 1.375rem);
+  }
+
+  .viewer-close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .viewer-close:hover {
+    background: var(--paper-2);
+  }
+
+  @media (max-width: 22.99rem) {
+    .main-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .main-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

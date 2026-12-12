@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import partOne from "@/content/work/xiaodu/detail-part-01.webp";
+import partTwo from "@/content/work/xiaodu/detail-part-02.webp";
+import phonePreview from "@/content/work/xiaodu/detail-phone-preview.webp";
+
+const parts = [
+  { number: "01", src: partOne, alt: "小度智能音箱详情页第一部分，从产品封面到居家与随身场景。" },
+  { number: "02", src: partTwo, alt: "小度智能音箱详情页第二部分，从手机蓝牙连接到后续产品内容。" },
+];
+---
+
+<section class="shell detail-chapter" id="xiaodu-detail-pages" aria-labelledby="xiaodu-detail-title">
+  <header class="detail-intro">
+    <div>
+      <p class="meta detail-kicker">03 / Product Detail</p>
+      <h2 class="display display-lg" id="xiaodu-detail-title">详情页设计</h2>
+      <p class="detail-project">小度智能音箱随身版</p>
+      <p class="detail-context">自主视觉概念项目 · 2026</p>
+      <p class="detail-description">下方依次完整展示同一版详情页的两个连续部分。</p>
+    </div>
+    <figure class="phone-preview">
+      <Image src={phonePreview} alt="" loading="lazy" />
+      <figcaption>首屏样机预览</figcaption>
+    </figure>
+  </header>
+
+  <div class="detail-pages">
+    {parts.map(({ number, src, alt }) => (
+      <figure>
+        <figcaption class="part-caption">
+          <span>详情页 · 部分 {number}</span>
+          <span class="meta part-count" aria-hidden="true">{number} / 02</span>
+        </figcaption>
+        <Image
+          src={src}
+          alt={alt}
+          class="detail-artwork"
+          widths={[400, 640, 900, 1280, 1600]}
+          sizes="(min-width: 84rem) 38.25rem, (min-width: 48rem) 47vw, calc(100vw - 2rem)"
+          quality={88}
+          format="webp"
+          loading="lazy"
+        />
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .detail-chapter {
+    --detail-ink: #20332d;
+    --detail-mute: #52645a;
+    max-width: calc(78.5rem + 2 * var(--gutter));
+    color: var(--detail-ink);
+    padding-block-end: clamp(4rem, 9vw, 9rem);
+  }
+
+  .detail-intro {
+    display: grid;
+    align-items: center;
+    gap: 1.75rem;
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-block: 1px solid var(--line);
+  }
+
+  .detail-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--detail-mute);
+  }
+
+  .detail-kicker::before {
+    content: "";
+    inline-size: 0.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #84988a;
+  }
+
+  .detail-project {
+    margin-top: 1rem;
+    font-size: clamp(1.125rem, 2vw, 1.6rem);
+    font-weight: 700;
+  }
+
+  .detail-context,
+  .detail-description,
+  .phone-preview figcaption,
+  .part-count {
+    color: var(--detail-mute);
+  }
+
+  .detail-context {
+    margin-top: 0.375rem;
+  }
+
+  .detail-description {
+    margin-top: 1.75rem;
+  }
+
+  .phone-preview {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    justify-self: center;
+    font-size: 0.8125rem;
+  }
+
+  .phone-preview img {
+    display: block;
+    width: clamp(6.25rem, 10vw, 8.875rem);
+    height: auto;
+    border: 0.375rem solid var(--detail-ink);
+    border-radius: 1.65rem;
+    box-shadow: 0 0.65rem 1.5rem rgb(32 51 45 / 0.13);
+  }
+
+  .detail-pages {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.5rem, 2.2vw, 2.25rem);
+    margin-top: 1.75rem;
+  }
+
+  .part-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .detail-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .detail-intro {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .detail-pages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
