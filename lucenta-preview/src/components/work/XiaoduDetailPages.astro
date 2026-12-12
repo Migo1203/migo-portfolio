@@ -5,8 +5,8 @@ import partTwo from "@/content/work/xiaodu/detail-part-02.webp";
 import phonePreview from "@/content/work/xiaodu/detail-phone-preview.webp";
 
 const parts = [
-  { number: "01", src: partOne, alt: "小度智能音箱详情页第一部分，从产品封面到居家与随身场景。" },
-  { number: "02", src: partTwo, alt: "小度智能音箱详情页第二部分，从手机蓝牙连接到后续产品内容。" },
+  { src: partOne, alt: "小度智能音箱详情页第一部分，从产品封面到居家与随身场景。" },
+  { src: partTwo, alt: "小度智能音箱详情页第二部分，从手机蓝牙连接到后续产品内容。" },
 ];
 ---
 
@@ -17,7 +17,7 @@ const parts = [
       <h2 class="display display-lg" id="xiaodu-detail-title">详情页设计</h2>
       <p class="detail-project">小度智能音箱随身版</p>
       <p class="detail-context">自主视觉概念项目 · 2026</p>
-      <p class="detail-description">下方依次完整展示同一版详情页的两个连续部分。</p>
+      <p class="detail-description">向下滚动，浏览完整详情页。</p>
     </div>
     <figure class="phone-preview">
       <Image src={phonePreview} alt="" loading="lazy" />
@@ -26,23 +26,17 @@ const parts = [
   </header>
 
   <div class="detail-pages">
-    {parts.map(({ number, src, alt }) => (
-      <figure>
-        <figcaption class="part-caption">
-          <span>详情页 · 部分 {number}</span>
-          <span class="meta part-count" aria-hidden="true">{number} / 02</span>
-        </figcaption>
-        <Image
-          src={src}
-          alt={alt}
-          class="detail-artwork"
-          widths={[400, 640, 900, 1280, 1600]}
-          sizes="auto, (min-width: 110rem) 51.375rem, (min-width: 48rem) 47vw, calc(100vw - 2rem)"
-          quality={88}
-          format="webp"
-          loading="lazy"
-        />
-      </figure>
+    {parts.map(({ src, alt }) => (
+      <Image
+        src={src}
+        alt={alt}
+        class="detail-artwork"
+        widths={[400, 640, 900, 1280, 1600]}
+        sizes="auto, (min-width: 110rem) 105rem, calc(100vw - 2rem)"
+        quality={88}
+        format="webp"
+        loading="lazy"
+      />
     ))}
   </div>
 </section>
@@ -87,8 +81,7 @@ const parts = [
 
   .detail-context,
   .detail-description,
-  .phone-preview figcaption,
-  .part-count {
+  .phone-preview figcaption {
     color: var(--detail-mute);
   }
 
@@ -118,19 +111,7 @@ const parts = [
   }
 
   .detail-pages {
-    display: grid;
-    align-items: start;
-    gap: clamp(1.5rem, 2.2vw, 2.25rem);
     margin-top: 1.75rem;
-  }
-
-  .part-caption {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    font-weight: 700;
   }
 
   .detail-artwork {
@@ -142,10 +123,6 @@ const parts = [
   @media (min-width: 48rem) {
     .detail-intro {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-
-    .detail-pages {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
