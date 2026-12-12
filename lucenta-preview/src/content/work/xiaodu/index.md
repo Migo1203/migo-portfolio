@@ -8,8 +8,9 @@ year: 2026
 color: "#E7DECB"
 headerColor: "#DCE8EC"
 ink: dark
-cover: ./hero.webp
-coverAlt: "窗边桌面上的小度智能音箱"
+cover: ./cover-typeset-v06.webp
+coverArtwork: ./cover-typeset-v06.webp
+coverAlt: "小度蓝牙音箱作品集封面。左侧为项目标题与设计范围，右侧为阳光下木桌上的白色音箱。"
 featured: true
 order: 2
 stills:
