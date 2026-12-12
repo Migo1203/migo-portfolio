@@ -37,7 +37,7 @@ const parts = [
           alt={alt}
           class="detail-artwork"
           widths={[400, 640, 900, 1280, 1600]}
-          sizes="(min-width: 84rem) 38.25rem, (min-width: 48rem) 47vw, calc(100vw - 2rem)"
+          sizes="auto, (min-width: 110rem) 51.375rem, (min-width: 48rem) 47vw, calc(100vw - 2rem)"
           quality={88}
           format="webp"
           loading="lazy"
@@ -51,7 +51,6 @@ const parts = [
   .detail-chapter {
     --detail-ink: #20332d;
     --detail-mute: #52645a;
-    max-width: calc(78.5rem + 2 * var(--gutter));
     color: var(--detail-ink);
     padding-block-end: clamp(4rem, 9vw, 9rem);
   }
