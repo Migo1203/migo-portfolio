@@ -14,18 +14,12 @@ coverAlt: "小度蓝牙音箱作品集封面。左侧为项目标题与设计范
 featured: true
 order: 2
 stills:
-  - { src: ./family.webp, alt: "家人相聚时使用音箱的生活场景" }
-  - { src: ./friends.webp, alt: "朋友聚会时使用音箱的生活场景" }
-  - { src: ./exercise.webp, alt: "运动时使用音箱的生活场景" }
   - { src: ./product.webp, alt: "小度音箱商品展示图" }
   - { src: ./portable.webp, alt: "音箱随行场景商品图" }
   - { src: ./bluetooth.webp, alt: "蓝牙相关商品图" }
   - { src: ./reading.webp, alt: "阅读场景商品图" }
   - { src: ./playtime.webp, alt: "播放主题商品图" }
   - { src: ./button.webp, alt: "音箱按键相关商品图" }
-  - { src: ./poster-wide.webp, alt: "横版海报" }
-  - { src: ./poster-square.webp, alt: "方形海报" }
-  - { src: ./poster-tall.webp, alt: "竖版海报" }
 ---
 
 以「日常音乐，随手带走」组织画面，从生活场景和商品图组延展到横版、方形与竖版海报。
