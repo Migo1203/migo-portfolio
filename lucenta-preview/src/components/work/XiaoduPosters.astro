@@ -1,0 +1,115 @@
+---
+import XiaoduPosterSeries from "./XiaoduPosterSeries.astro";
+import type { ImageMetadata } from "astro";
+import XiaoduChapterHeading from "./XiaoduChapterHeading.astro";
+
+const files = import.meta.glob<ImageMetadata>("/src/content/work/xiaodu/poster-*.webp", {
+  eager: true,
+  import: "default",
+});
+const formats = { wide: "横版 4:3", square: "方形 1:1", tall: "竖版 9:16" };
+type Format = keyof typeof formats;
+
+function poster(format: Format, number?: string, subject?: string) {
+  const file = `poster-${format}${number ? `-${number}` : ""}.webp`;
+  const image = files[`/src/content/work/xiaodu/${file}`];
+  const caption = subject ? `${subject} · ${formats[format]}` : formats[format];
+  return { image, caption };
+}
+
+const groups = [
+  { title: "手持便携", posters: [poster("wide"), poster("square"), poster("tall")] },
+  { title: "手机音乐连接", posters: [poster("wide", "02"), poster("square", "04"), poster("tall", "02")] },
+  { title: "日常音乐桌面", posters: [poster("wide", "01"), poster("square", "03"), poster("tall", "01")] },
+  { title: "播放时长", posters: [poster("wide", "06"), poster("square", "06"), poster("tall", "07")] },
+  {
+    title: "窗边阅读与居家场景",
+    posters: [poster("wide", "04", "窗边阅读"), poster("square", "02", "窗边阅读蓝牙"), poster("square", "01", "居家阅读人物"), poster("tall", "05", "窗边阅读")],
+  },
+  { title: "按键助手", posters: [poster("wide", "05"), poster("tall", "06")] },
+  { title: "其他竖版海报", posters: [poster("tall", "03", "手机音乐人物"), poster("tall", "08", "发声结构示意")] },
+];
+const total = groups.reduce((count, group) => count + group.posters.length, 0);
+---
+
+<section class="shell poster-chapter" id="xiaodu-posters" aria-labelledby="xiaodu-posters-title">
+  <header class="poster-heading">
+    <XiaoduChapterHeading id="xiaodu-posters-title" label="03 / Posters" title="海报展示" />
+  </header>
+  <XiaoduPosterSeries series={groups.slice(0, 2)} />
+  <details class="poster-archive">
+    <summary>
+      <span class="archive-expand">查看全部海报 <small>共 {total} 张</small></span>
+      <span class="archive-collapse">收起其余海报</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 5 5 5-5" /></svg>
+    </summary>
+    <div class="poster-series-list">
+      <XiaoduPosterSeries series={groups.slice(2)} />
+    </div>
+  </details>
+</section>
+
+<style>
+  .poster-chapter {
+    --poster-ink: #20332d;
+    --poster-mute: #52645a;
+    padding-bottom: clamp(4rem, 9vw, 9rem);
+  }
+
+  .poster-heading {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3.1vw, 2.75rem);
+  }
+
+  .poster-archive {
+    margin-top: clamp(1.75rem, 3vw, 2.625rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .poster-archive summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--poster-ink);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .poster-archive summary::-webkit-details-marker,
+  .archive-collapse,
+  .poster-archive[open] .archive-expand {
+    display: none;
+  }
+
+  .poster-archive summary:hover {
+    background: var(--paper-2);
+  }
+
+  .poster-archive summary small {
+    margin-inline-start: 0.5rem;
+    color: var(--poster-mute);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .poster-archive[open] .archive-collapse {
+    display: inline;
+  }
+
+  .poster-archive[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .poster-series-list {
+    margin-top: clamp(1.75rem, 3vw, 2.625rem);
+  }
+
+</style>
