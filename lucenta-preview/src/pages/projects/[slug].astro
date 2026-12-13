@@ -10,6 +10,7 @@ import { outbound } from "@/lib/links";
 import { workSchema } from "@/lib/schema";
 import { sitePath } from "@/lib/site-path";
 import NedCase from "@/components/work/NedCase.astro";
+import XiaoduPalette from "@/components/work/XiaoduPalette.astro";
 import XiaoduMainImages from "@/components/work/XiaoduMainImages.astro";
 import XiaoduDetailPages from "@/components/work/XiaoduDetailPages.astro";
 import XiaoduPosters from "@/components/work/XiaoduPosters.astro";
@@ -130,6 +131,7 @@ const facts = [
   {item.id === "ned" && <NedCase />}
   {item.id === "xiaodu" && (
     <>
+      <XiaoduPalette />
       <XiaoduMainImages />
       <XiaoduDetailPages />
       <XiaoduPosters />
