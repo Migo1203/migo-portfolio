@@ -1,0 +1,20 @@
+---
+import Button from "@/components/ui/Button.astro";
+import { sitePath } from "@/lib/site-path";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="找不到页面" description="返回首页或浏览项目档案。" noindex>
+  <section class="shell flex min-h-svh flex-col justify-end pt-(--header-h) pb-[clamp(3rem,8vw,7rem)]">
+    <h1 class="display display-xxl">
+      <span class="mask-line" style="--i:1"><span>找不到页面。</span></span>
+    </h1>
+    <div class="rise mt-10 flex flex-wrap items-end justify-between gap-8" style="--i:4">
+      <p class="lead max-w-[34ch]">可以返回首页，或继续浏览项目档案。</p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={sitePath()} label="返回首页" />
+        <Button href={sitePath("projects/")} label="浏览项目" variant="ghost" arrow={false} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

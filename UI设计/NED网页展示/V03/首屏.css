@@ -865,7 +865,8 @@ body:has(.works-zoom[open]) { overflow: hidden; }
   .hero__category { max-width: 15rem; }
 }
 
-html[data-site-embed="true"] .review-bar { display: none; }
+html[data-site-embed="true"] .review-bar,
+html[data-site-cover="host"] .hero { display: none; }
 html[data-site-embed="true"] .hero { min-height: max(38vw, 36rem); }
 html[data-site-embed="true"] .case-background { min-block-size: 0; }
 @media (max-width: 40em) {
@@ -1013,4 +1014,139 @@ html[data-site-embed="true"] .works__item figcaption { padding-top: .5rem; }
 }
 @media (max-width: 40em) {
   html[data-site-embed="true"] .works__grid { row-gap: 1.75rem; }
+}
+
+
+/* Lucenta owns the cover and lays out both product views within one case grid. */
+/* The host measures this document and owns vertical scrolling. */
+html[data-site-cover="host"] { overflow: hidden; }
+html[data-site-cover="host"] .works,
+html[data-site-cover="host"] .works:has(> .works__gallery:not([hidden])) {
+  display: block;
+  min-block-size: 0;
+  padding-block: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+html[data-site-cover="host"] .works > .works__gallery-bar {
+  align-items: end;
+  gap: 1rem 1.5rem;
+  margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+}
+.works__view-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 0;
+}
+.works__view-switch .works__button {
+  min-height: 2.75rem;
+  padding-inline: .875rem;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.works__view-switch .works__button + .works__button { margin-left: -1px; }
+.works__view-switch .works__button[aria-pressed="true"] {
+  position: relative;
+  z-index: 1;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.works__view-switch .works__button:focus-visible { position: relative; z-index: 2; }
+html[data-site-cover="host"] .works-listing {
+  width: 100%;
+  margin-inline: 0;
+}
+html[data-site-cover="host"] .works-listing__notice {
+  min-height: 2.75rem;
+  padding: .75rem clamp(.875rem, 2vw, 1.875rem);
+}
+html[data-site-cover="host"] .works-listing__notice > span { max-width: none; }
+html[data-site-cover="host"] .works-listing__shell {
+  max-width: none;
+  padding: 0 0 1.5rem;
+}
+html[data-site-cover="host"] .works-listing__sheet {
+  padding: clamp(.875rem, 2vw, 1.875rem);
+  box-shadow: none;
+}
+html[data-site-cover="host"] .works-listing__footer { padding-inline: clamp(.875rem, 2vw, 1.875rem); }
+@media (min-width: 56.25em) {
+  html[data-site-cover="host"] .works > .works__gallery-bar {
+    flex-wrap: nowrap;
+  }
+  html[data-site-cover="host"] .works > .works__gallery-bar .works__head { flex: 1 1 0; }
+}
+@media (max-width: 40em) {
+  html[data-site-cover="host"] .works > .works__gallery-bar .works__head { flex-basis: 100%; }
+}
+
+/* Interaction refinements for the Lucenta review version. */
+html[data-site-cover="host"] .works {
+  --works-interaction-ease: cubic-bezier(.16, 1, .3, 1);
+  --works-focus: #263331;
+}
+html[data-site-cover="host"] .works-zoom {
+  --zoom-image-size: max(0px, calc(var(--ned-viewer-height, 100dvh) - 9rem));
+  width: min(calc(100% - 1.5rem), 60rem, max(25rem, calc(var(--ned-viewer-height, 100dvh) - 1rem)));
+  max-height: calc(var(--ned-viewer-height, 100dvh) - 1.5rem);
+  inset-block: var(--ned-viewer-center, 50%) auto;
+  margin-block: 0;
+  translate: 0 -50%;
+  overflow: auto;
+}
+html[data-site-cover="host"] .works-zoom .works-zoom__image {
+  max-height: var(--zoom-image-size);
+  justify-self: center;
+}
+html[data-site-cover="host"] .works-zoom__bar form { margin-inline-start: auto; }
+html[data-site-cover="host"] .works-listing__thumb { border-width: 1px; padding: 1px; }
+html[data-site-cover="host"] .works-listing__thumb[aria-pressed="true"] {
+  border-color: var(--works-focus);
+  box-shadow: inset 0 0 0 1px var(--works-focus);
+}
+html[data-site-cover="host"] :is(.works__gallery-choice, .works-listing__main-trigger) {
+  overflow: hidden;
+}
+html[data-site-cover="host"] .works :is(.works__button, .works-listing__thumb, .works__gallery-choice, .works-listing__main-trigger):focus-visible {
+  outline: 2px solid var(--works-focus);
+  outline-offset: 3px;
+}
+html[data-site-cover="host"] .works :is(.works__button, .works-listing__thumb):active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+html[data-site-cover="host"] .works__view-switch .works__button[aria-pressed="true"]:active {
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+html[data-site-cover="host"] :is(.works__gallery-choice, .works-listing__main-trigger):active {
+  outline: 2px solid var(--works-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-site-cover="host"] .works-listing__main-trigger:hover {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+  }
+  html[data-site-cover="host"] .works-zoom__arrow:hover { border-color: var(--ink); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-site-cover="host"] .works :is(.works__button, .works-listing__thumb) {
+    transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+  }
+  html[data-site-cover="host"] :is(.works__gallery, .works-listing):not([hidden]),
+  html[data-site-cover="host"] .works-zoom[open] {
+    animation: works-view-in 240ms var(--works-interaction-ease) both;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-site-cover="host"] :is(.works__gallery-choice, .works-listing__main-trigger) img {
+      transition: transform 240ms var(--works-interaction-ease);
+    }
+    html[data-site-cover="host"] :is(.works__gallery-choice, .works-listing__main-trigger):hover img { transform: scale(1.02); }
+    html[data-site-cover="host"] :is(.works__gallery-choice, .works-listing__main-trigger):active img { transform: scale(1); }
+  }
+}
+@keyframes works-view-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }

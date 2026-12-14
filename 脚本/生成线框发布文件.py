@@ -79,6 +79,7 @@ class PreviewDependencyCheck(HTMLParser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="独立的发布输出目录")
+    parser.add_argument("--assets-only", action="store_true", help="只复制 NED 案例与资源，供 Astro 构建复用")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     source = repo / "线框/第三版/线框审阅.html"
@@ -103,8 +104,6 @@ def main():
     if dependencies.missing:
         raise ValueError("V03 资源未纳入发布：\n" + "\n".join(sorted(dependencies.missing)))
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(html, encoding="utf-8")
-    (output / ".nojekyll").write_text("", encoding="utf-8")
     for relative in preview_files:
         source_file = repo / relative
         if not source_file.is_file():
@@ -112,6 +111,12 @@ def main():
         target_file = output / relative
         target_file.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_file, target_file)
+    if args.assets_only:
+        print(f"Prepared NED V03 and {len(preview_files) - 1} dependencies.")
+        return
+
+    (output / "index.html").write_text(html, encoding="utf-8")
+    (output / ".nojekyll").write_text("", encoding="utf-8")
     manifest = {
         "scope": "网站线框与NED V03完整案例嵌入审阅，非正式作品集网站",
         "source": source.relative_to(repo).as_posix(),

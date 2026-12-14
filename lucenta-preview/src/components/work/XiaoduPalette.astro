@@ -1,0 +1,100 @@
+---
+import XiaoduChapterHeading from "./XiaoduChapterHeading.astro";
+
+// 来源：小度音箱 / 项目规划 / 视觉规范与产品依据.md
+const palette = [
+  { name: "暖白", hex: "#F3F1EA", use: "背景基调" },
+  { name: "深灰绿", hex: "#24352F", use: "标题与正文", lightText: true },
+  { name: "鼠尾草绿", hex: "#91A58E", use: "短线与局部强调" },
+  { name: "淡蓝灰", hex: "#DCE8EC", use: "连接场景" },
+];
+---
+
+<section class="shell palette-section" aria-labelledby="xiaodu-palette-title">
+  <XiaoduChapterHeading id="xiaodu-palette-title" label="Project Palette" title="项目色彩" />
+  <ol class="palette" role="list">
+    {palette.map(({ name, hex, use, lightText }, index) => (
+      <li class:list={["swatch", { "swatch--light-text": lightText }]} style={`--swatch:${hex}`}>
+        <span class="meta swatch-index">{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <p class="swatch-name">{name}</p>
+          <p class="swatch-use">{use}</p>
+          <code class="swatch-hex">{hex}</code>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .palette-section {
+    padding-block-end: clamp(3rem, 7vw, 6rem);
+  }
+
+  .palette {
+    --overlap: 0rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .swatch {
+    --inset: clamp(0.75rem, 2vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-block-size: clamp(8.5rem, 16vw, 15rem);
+    padding: var(--inset);
+    padding-inline-end: calc(var(--inset) + var(--overlap));
+    border: 1px solid rgb(36 53 47 / 0.12);
+    border-radius: clamp(0.875rem, 2vw, 2rem);
+    background: var(--swatch);
+    color: #24352f;
+  }
+
+  .swatch--light-text {
+    color: #f3f1ea;
+  }
+
+  .swatch-index {
+    color: inherit;
+  }
+
+  .swatch-name {
+    font-size: clamp(1rem, 1.7vw, 1.5rem);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .swatch-use,
+  .swatch-hex {
+    font-size: 0.8125rem;
+  }
+
+  .swatch-use {
+    margin-block-start: 0.25rem;
+  }
+
+  .swatch-hex {
+    display: block;
+    margin-block-start: 0.75rem;
+  }
+
+  @media (min-width: 48rem) {
+    .palette {
+      --overlap: clamp(1rem, 2.25vw, 2rem);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .swatch:not(:last-child) {
+      margin-inline-end: calc(-1 * var(--overlap));
+    }
+
+    .swatch:last-child {
+      padding-inline-end: var(--inset);
+    }
+  }
+</style>

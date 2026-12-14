@@ -1,0 +1,41 @@
+---
+import { manifesto } from "@/config/home";
+
+const words = [...new Intl.Segmenter("zh-CN", { granularity: "word" }).segment(manifesto.text)].map(({ segment }) => segment);
+---
+
+<section id="about" class="section" aria-label={manifesto.label}>
+  <div class="shell">
+    <p class="display manifesto max-w-[30ch]" data-words style={`--n:${words.length}`}>
+      {words.map((word, index) => <span style={`--w:${index}`}>{word}</span>)}
+    </p>
+  </div>
+
+  <dl class="shell mt-[clamp(4rem,8vw,8rem)] grid gap-x-10 gap-y-8 md:grid-cols-2">
+    {
+      manifesto.details.map((detail) => (
+        <div class="reveal flex max-w-[34ch] flex-col">
+          <dt class="meta">{detail.title}</dt>
+          <dd class="lead mt-3">{detail.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .manifesto {
+    --p: 1;
+    font-size: clamp(1.6rem, 0.8rem + 2.9vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.045em;
+  }
+
+  #about { scroll-margin-top: var(--header-h); }
+
+  .manifesto span {
+    opacity: clamp(0.13, calc(var(--p) * var(--n) * 1.15 - var(--w)), 1);
+    transition: opacity 0.2s linear;
+  }
+</style>

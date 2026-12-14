@@ -16,15 +16,26 @@ document.querySelectorAll('[data-aplus-switcher]').forEach(carousel => {
   });
   const wrap = index => (index + tabs.length) % tabs.length;
   const setTabStop = index => tabs.forEach((tab, i) => { tab.tabIndex = i === index ? 0 : -1; });
+  const hostCover = document.documentElement.dataset.siteCover === 'host';
   let active = -1;
   const select = (index, announce = false) => {
     if (index === active) return;
+    const previous = panels[active];
+    const restorePanelFocus = hostCover && previous?.contains(document.activeElement);
     active = index;
     setTabStop(index);
     tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === active));
-      panels[i].hidden = i !== active;
+      const selected = i === active;
+      const panel = panels[i];
+      tab.setAttribute('aria-selected', String(selected));
+      panel.hidden = !selected;
+      if (hostCover) {
+        // Hidden slides still contribute their original size to the stage.
+        panel.inert = !selected;
+        panel.toggleAttribute('data-aplus-enter', selected && Boolean(previous));
+      }
     });
+    if (restorePanelFocus) panels[index].focus({ preventScroll: true });
     if (announce) status.textContent = tabs[index].textContent.trim() + ', ' + (index + 1) + ' of ' + tabs.length;
   };
   list.addEventListener('click', event => {

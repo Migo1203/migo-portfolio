@@ -1,0 +1,27 @@
+---
+import Button from "@/components/ui/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+---
+
+<BaseLayout title="Contact" description="Migo 的公开联系渠道。">
+  <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))] pb-[clamp(5rem,10vw,10rem)]">
+    <h1 class="display display-xxl" lang="en"><span class="mask-line" style="--i:1"><span>Contact.</span></span></h1>
+    <div class="rise mt-10 grid items-start gap-8 lg:grid-cols-12" style="--i:3">
+      <p class="lead lg:col-span-5">欢迎聊聊设计岗位和创意合作。</p>
+      <div class="lg:col-span-7">
+        <dl class="mb-6 grid gap-4">
+          <div>
+            <dt class="text-sm">邮箱</dt>
+            <dd><a class="link-under" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></dd>
+          </div>
+          <div>
+            <dt class="text-sm">电话</dt>
+            <dd><a class="link-under" href={`tel:${siteConfig.phone}`}>{siteConfig.phone}</a></dd>
+          </div>
+        </dl>
+        <Button href={siteConfig.socials[0].href} label="查看 Migo 的 GitHub" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

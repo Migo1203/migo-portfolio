@@ -1,24 +1,13 @@
-name: 部署线框审阅
+name: 发布 Migo 作品集
 
 on:
   push:
     branches: [main]
     paths:
-      - '线框/第三版/线框审阅.html'
+      - 'lucenta-preview/**'
+      - 'UI设计/NED网页展示/**'
       - '脚本/生成线框发布文件.py'
-      - 'UI设计/NED网页展示/V03/首屏A.html'
-      - 'UI设计/NED网页展示/V03/首屏.css'
-      - 'UI设计/NED网页展示/V03/高级A+.css'
-      - 'UI设计/NED网页展示/V03/品牌故事.css'
-      - 'UI设计/NED网页展示/V03/成果与复盘.css'
-      - 'UI设计/NED网页展示/V03/图文切换.js'
-      - 'UI设计/NED网页展示/V03/assets/aplus-composed/**'
-      - 'UI设计/NED网页展示/V03/assets/brand-story/**'
-      - 'UI设计/NED网页展示/V03/assets/banner/**'
-      - 'UI设计/NED网页展示/V03/assets/palette/**'
-      - 'UI设计/NED网页展示/V02/assets/字体/**'
-      - 'UI设计/NED网页展示/V02/assets/图片/**'
-      - 'UI设计/NED网页展示/V02/assets/缩略图/**'
+      - '线框/第三版/线框审阅.html'
       - '.github/workflows/部署线框审阅.yml'
   workflow_dispatch:
 
@@ -26,25 +15,38 @@ permissions:
   contents: read
 
 concurrency:
-  group: wireframe-pages
-  cancel-in-progress: true
+  group: migo-portfolio-pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: 生成并检查发布文件
+    name: 构建 Lucenta 作品集
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lucenta-preview
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
-      - name: 检出仓库
-        uses: actions/checkout@v4
-      - name: 生成审阅站点
-        run: python3 脚本/生成线框发布文件.py --output "$RUNNER_TEMP/wireframe-pages"
-      - name: 上传 Pages 发布包
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          path: ${{ runner.temp }}/wireframe-pages
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: lucenta-preview/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: lucenta-preview/dist
 
   deploy:
     name: 发布到 GitHub Pages
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -54,8 +56,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: 核对 Pages 配置
-        uses: actions/configure-pages@v5
-      - name: 发布审阅站点
-        id: deployment
+      - uses: actions/configure-pages@v5
+      - id: deployment
         uses: actions/deploy-pages@v4

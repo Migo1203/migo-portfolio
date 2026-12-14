@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import XiaoduChapterHeading from "./XiaoduChapterHeading.astro";
+import partOne from "@/content/work/xiaodu/detail-part-01.webp";
+import partTwo from "@/content/work/xiaodu/detail-part-02.webp";
+import phonePreview from "@/content/work/xiaodu/detail-phone-preview.webp";
+
+const parts = [
+  { src: partOne, alt: "小度智能音箱详情页第一部分，从产品封面到居家与随身场景。" },
+  { src: partTwo, alt: "小度智能音箱详情页第二部分，从手机蓝牙连接到后续产品内容。" },
+];
+---
+
+<section class="shell detail-chapter" id="xiaodu-detail-pages" aria-labelledby="xiaodu-detail-title">
+  <header class="detail-intro">
+    <div>
+      <XiaoduChapterHeading id="xiaodu-detail-title" label="02 / Product Detail" title="详情页设计" />
+      <a class="detail-skip" href="#xiaodu-posters">
+        <span>跳到 03 海报展示</span>
+        <Icon name="arrow-right" class="size-4 rotate-90" />
+      </a>
+    </div>
+    <figure class="phone-preview">
+      <Image src={phonePreview} alt="" loading="lazy" />
+      <figcaption>首屏样机预览</figcaption>
+    </figure>
+  </header>
+
+  <div class="detail-pages">
+    {parts.map(({ src, alt }) => (
+      <Image
+        src={src}
+        alt={alt}
+        class="detail-artwork"
+        widths={[400, 640, 900, 1280, 1600]}
+        sizes="auto, (min-width: 110rem) 73.5rem, (min-width: 48rem) calc(70vw - 1.4rem), calc(100vw - 2rem)"
+        quality={88}
+        format="webp"
+        loading="lazy"
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  .detail-chapter {
+    --detail-ink: #20332d;
+    --detail-mute: #52645a;
+    color: var(--detail-ink);
+    padding-block-end: clamp(4rem, 9vw, 9rem);
+  }
+
+  .detail-intro {
+    display: grid;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: clamp(1.25rem, 2vw, 1.75rem);
+    border-block: 1px solid var(--line);
+  }
+
+  .detail-skip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    color: var(--detail-mute);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .detail-skip span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .detail-skip:hover {
+    color: var(--detail-ink);
+  }
+
+  .phone-preview {
+    display: none;
+    justify-items: center;
+    gap: 0.375rem;
+    justify-self: center;
+    color: var(--detail-mute);
+    font-size: 0.8125rem;
+  }
+
+  .phone-preview img {
+    display: block;
+    width: clamp(4rem, 6.25vw, 5.5rem);
+    height: auto;
+    border: 0.375rem solid var(--detail-ink);
+    border-radius: 1.65rem;
+    box-shadow: 0 0.65rem 1.5rem rgb(32 51 45 / 0.13);
+  }
+
+  .detail-pages {
+    margin-inline: auto;
+    margin-top: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .detail-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .detail-intro {
+      grid-template-columns: minmax(0, 1fr) minmax(8rem, 22%);
+    }
+
+    .phone-preview {
+      display: grid;
+    }
+
+    .detail-pages {
+      width: 70%;
+    }
+  }
+</style>

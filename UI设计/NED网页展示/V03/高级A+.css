@@ -151,3 +151,33 @@ html[data-site-embed="true"]:not([data-published-case]) .aplus { display: none; 
   font-size: .875rem;
 }
 .aplus__foot a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+
+/* Shared interaction feedback for the Lucenta edition of Brand Story and A+. */
+html[data-site-cover="host"] :is(.brand-story, .aplus) {
+  --aplus-response-ease: cubic-bezier(.16, 1, .3, 1);
+}
+html[data-site-cover="host"] :is(.brand-story, .aplus) :is(.aplus__tabs button, .aplus__arrow, .aplus__transcript summary):active {
+  box-shadow: inset 0 0 0 2px var(--aplus-accent);
+}
+html[data-site-cover="host"] :is(.brand-story, .aplus) .aplus__transcript[open] > summary {
+  color: var(--aplus-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-site-cover="host"] :is(.brand-story, .aplus) .aplus__transcript summary:hover {
+    background: var(--aplus-sand);
+    color: var(--aplus-ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-site-cover="host"] :is(.brand-story, .aplus) :is(.aplus__tabs button, .aplus__arrow, .aplus__transcript summary) {
+    transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+  }
+  html[data-site-cover="host"] .aplus__slide[data-aplus-enter] > .aplus__art,
+  html[data-site-cover="host"] :is(.brand-story, .aplus) .aplus__transcript[open] > dl {
+    animation: aplus-content-in 240ms var(--aplus-response-ease) both;
+  }
+}
+@keyframes aplus-content-in {
+  from { opacity: .68; }
+  to { opacity: 1; }
+}
