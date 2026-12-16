@@ -10,8 +10,8 @@ const palette = [
 ];
 ---
 
-<section class="shell palette-section" aria-labelledby="xiaodu-palette-title">
-  <XiaoduChapterHeading id="xiaodu-palette-title" label="Project Palette" title="项目色彩" />
+<section class="shell palette-section" id="xiaodu-palette" aria-labelledby="xiaodu-palette-title">
+  <XiaoduChapterHeading id="xiaodu-palette-title" label="02 / Project Palette" title="项目色彩" />
   <ol class="palette" role="list">
     {palette.map(({ name, hex, use, lightText }, index) => (
       <li class:list={["swatch", { "swatch--light-text": lightText }]} style={`--swatch:${hex}`}>

@@ -9,6 +9,7 @@ import { noOrphan } from "@/lib/format";
 import { outbound } from "@/lib/links";
 import { workSchema } from "@/lib/schema";
 import { sitePath } from "@/lib/site-path";
+import ChapterNav from "@/components/work/ChapterNav.astro";
 import NedCase from "@/components/work/NedCase.astro";
 import XiaoduPalette from "@/components/work/XiaoduPalette.astro";
 import XiaoduMainImages from "@/components/work/XiaoduMainImages.astro";
@@ -122,13 +123,15 @@ const facts = [
     </div>
   </div>
 
-  <section class="shell section pb-[clamp(3rem,2rem+4vw,6rem)]" aria-label="项目介绍">
+  <section class="shell section pb-[clamp(3rem,2rem+4vw,6rem)]" id={item.id === "xiaodu" ? "xiaodu-intro" : undefined} aria-label="项目介绍">
+    {item.id === "xiaodu" && <p class="meta xd-overview mx-auto max-w-[44rem]">01 / Project Overview</p>}
     <div class="prose case-prose mx-auto max-w-[44rem]">
       <Content />
     </div>
   </section>
 
   {item.id === "ned" && <NedCase />}
+  {(item.id === "ned" || item.id === "xiaodu") && <ChapterNav />}
   {item.id === "xiaodu" && (
     <>
       <XiaoduPalette />
