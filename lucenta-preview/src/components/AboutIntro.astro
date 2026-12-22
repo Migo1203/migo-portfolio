@@ -1,0 +1,522 @@
+---
+import { sitePath } from '@/lib/site-path';
+interface Props { embedded?: boolean }
+const {embedded = false} = Astro.props;
+const Heading = embedded ? 'h2' : 'h1';
+const jump = (section:string) => (embedded ? sitePath('about/') : '') + '#' + section;
+---
+<div class:list={["intro",{embedded}]} id="about" data-profile>
+        <aside>
+          <div class="card">
+            <div class="face front">
+              <img draggable="false" src={sitePath("about/portrait.jpg")} alt="王朗乾的职业照" />
+              <div class="row name"><b>Migo</b>王朗乾</div>
+              <div class="row strip">
+                VISUAL DESIGN　/　2026<button
+                  class="turn"
+                  aria-label="翻到背面，读读 Migo 的由来"
+                >
+                  ↻
+                </button>
+              </div>
+            </div>
+            <div class="face back" inert>
+              <div class="origin">
+                <strong>Why<br />Migo<span>?</span></strong
+                ><svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="49"
+                    stroke="#ff4f1a"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-dasharray="2 5"
+                  />
+                  <g transform="rotate(-14 60 60)" fill="#ff4f1a">
+                    <ellipse cx="44" cy="48" rx="6" ry="12" />
+                    <ellipse cx="76" cy="48" rx="6" ry="12" />
+                    <path
+                      d="M32 70 Q60 106 88 70"
+                      fill="none"
+                      stroke="#ff4f1a"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <b>从一张表情包说起。</b>
+                <p id="story">
+                  朋友说我的圆脸像一张「蜜蜂小狗」的表情包，就叫我「蜜狗」。后来，我把这个昵称写成了
+                  Migo。
+                </p>
+              </div>
+              <div class="row strip">
+                MIGO　/　ORIGIN<button
+                  aria-describedby="story"
+                  class="turn"
+                  aria-label="翻回正面"
+                >
+                  ↻
+                </button>
+              </div>
+            </div>
+          </div>
+          <small class="hint">左右拖动 · 翻面看名字的由来</small>
+        </aside>
+        <article>
+          <div class="label">About Migo　 /　 关于我</div>
+          <Heading class="headline">
+            用设计的眼光观察世界，<br /><span>用创造的方式表达想法。</span>
+          </Heading>
+          <p>
+            <b>你好，我是王朗乾，朋友们叫我 Migo。</b> 我做电商视觉设计，用实拍照片和 AI 生成的场景，讲清一件产品怎么用。
+          </p>
+          <p>
+            学工业设计时，我常看一件东西怎么被拿起、握住、使用。后来学环境艺术设计，我又开始留意它被放在哪儿，光从哪里来。
+          </p>
+          <p>
+            现在做视觉设计，这两个习惯都留了下来。比如做 NED
+            氛围灯时，我关心的不只是灯的样子，还有灯亮起来以后，房间变成了什么样。
+          </p>
+          <div class="schools">
+            <div>
+              <b>顺德职业技术学院</b><small>2021 — 2024　工业设计</small>
+            </div>
+            <span class="arrow">→</span>
+            <div>
+              <b>广州科技职业技术大学</b
+              ><small>2024 — 2026　环境艺术设计</small>
+            </div>
+          </div>
+          <div class="links">
+            <a href={jump("resume")}>下载简历 <i>↓</i></a><a href={jump("practice")}>设计实践 <i>↓</i></a
+            ><a href={jump("work")}>查看作品 <i>↓</i></a
+            ><a href={sitePath("contact/")}
+              >联系我 <i>↗</i></a
+            >
+          </div>
+        </article>
+      </div>
+<style>
+.intro {
+  --paper: #f3f1ec;
+  --ink: #0d0d0c;
+  --signal: #ff4f1a;
+  --mute: #66645f;
+  --line: #0d0d0c24;
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px M, "Mona Sans",
+    "Microsoft Yahei",
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #bc330a;
+}
+.row,.links,.label {display:flex;align-items:center;justify-content:space-between}
+.intro {
+  width: min(88%, 1330px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 39% 57%;
+  gap: 4%;
+  align-items: center;
+  min-height: calc(100svh - 72px);
+  padding: 55px 0 90px;
+}
+aside {
+  cursor: pointer;
+  justify-self: center;
+  position: relative;
+  width: min(81%, 355px);
+  margin-top: 48px;
+  perspective: 1200px;
+  container-type: inline-size;
+}
+aside:before {
+  content: "";
+  position: absolute;
+  left: 46%;
+  top: -24cqw;
+  height: 30cqw;
+  width: 8%;
+  background: repeating-linear-gradient(90deg, #272725, #151513 2px);
+  border-radius: 3px;
+}
+aside:after {
+  content: "";
+  position: absolute;
+  top: -3cqw;
+  left: 43%;
+  width: 14%;
+  height: 10cqw;
+  background: linear-gradient(
+    90deg,
+    #888780,
+    #f8f7f1 15%,
+    #aaa9a4 47%,
+    #ebebe9 85%,
+    #95938e
+  );
+  border-radius: 1cqw;
+  box-shadow: 0 2px 3px #0004;
+  pointer-events: none;
+}
+.card {
+  transform: rotate(-3deg);
+  transition: transform 0.65s;
+  transform-style: preserve-3d;
+  position: relative;
+  aspect-ratio: 0.71;
+  transform-origin: 50% 0;
+}
+.turned .card {
+  transform: rotate(2deg) rotateY(180deg);
+}
+.face {
+  backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+  background: #faf9f5;
+  border: 1px solid #0002;
+  border-radius: 5cqw;
+  box-shadow:
+    0 9cqw 13cqw -6cqw #29200d3d,
+    0 1cqw 2cqw #0001;
+  padding: 10cqw 4cqw 4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.face:before {
+  content: "";
+  position: absolute;
+  top: 5cqw;
+  left: 40%;
+  width: 20%;
+  height: 2.6cqw;
+  border-radius: 1em;
+  background: #37352f;
+}
+.face img {
+  width: 100%;
+  height: 84cqw;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 2.5cqw;
+  filter: saturate(0.72);
+}
+.name {
+  font:
+    bold 8cqw M, "Mona Sans",
+    "Microsoft Yahei";
+  padding: 0 2cqw;
+}
+.name b {
+  font: 800 10cqw E, "Epilogue";
+  letter-spacing: -0.07em;
+}
+.strip {
+  border-top: 1px dashed #999;
+  padding: 3cqw 2cqw 0;
+  font: 600 3.45cqw M, "Mona Sans";
+  letter-spacing: 0.03em;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  padding: 0;
+}
+.turn {
+  border-radius: 50%;
+  background: var(--signal);
+  color: #121212;
+  width: 10cqw;
+  height: 10cqw;
+  font-size: 6cqw;
+}
+.back {
+  transform: rotateY(180deg);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 13cqw 7cqw 6cqw;
+}
+.back strong {
+  font: 700 13cqw/1 E, "Epilogue";
+  letter-spacing: -0.06em;
+}
+.back a {
+  display: block;
+  border-top: 1px solid #fff5;
+  padding: 5cqw 0;
+  font-size: 5cqw;
+}
+.back a:hover {
+  color: var(--signal);
+}
+.label {
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.label:before {
+  content: "";
+  background: var(--signal);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.headline {
+  font-size: clamp(32px, 3.78vw, 57px);
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  margin: 26px 0 32px;
+}
+.headline span {
+  color: #77756f;
+}
+p {
+  font-size: clamp(16px, 1.31vw, 20px);
+  line-height: 1.85;
+  margin: 0 0 15px;
+  color: #45443f;
+  text-wrap: pretty;
+}
+p b {
+  color: var(--ink);
+}
+.schools {
+  margin-top: 32px;
+  padding: 23px 0;
+  border-block: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 5%;
+}
+.schools b,
+.schools small {
+  display: block;
+}
+.schools b {
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+.schools small {
+  margin-top: 7px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.arrow {
+  color: var(--signal);
+  font-size: 24px;
+}
+.links {
+  margin-top: 26px;
+  justify-content: flex-start;
+  gap: 32px;
+  font-weight: 600;
+}
+.links a {
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.links i {
+  color: var(--signal);
+  font-style: normal;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #b83b12;
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    padding: 84px 0 52px;
+    width: min(88%, 615px);
+  }
+  aside {
+    width: min(66%, 300px);
+    margin: 0 auto 0;
+    left: -2%;
+  }
+  .headline {
+    font-size: clamp(22px, 7vw, 41px);
+    margin: 17px 0 21px;
+  }
+  .schools {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .arrow {
+    display: none;
+  }
+  .schools b {
+    font-size: 17px;
+  }
+  .links {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+.intro {
+  overflow: visible;
+}
+aside {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  transform-origin: 50% -17%;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.85s cubic-bezier(0.21, 1.62, 0.45, 1);
+}
+aside.drag {
+  transition: none;
+  cursor: grabbing;
+}
+.hint {
+  position: absolute;
+  top: calc(100% + 26px);
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: var(--mute);
+  pointer-events: none;
+}
+.back a:hover {
+  color: var(--signal);
+}
+.origin {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 4cqw;
+}
+.origin svg {
+  width: 34%;
+  transform: rotate(15deg);
+}
+.origin strong {
+  font-size: 16cqw;
+  line-height: 0.95;
+}
+.origin strong span {
+  color: var(--signal);
+}
+.back b {
+  font-size: 6.3cqw;
+  letter-spacing: -0.03em;
+}
+.back p {
+  color: #dedbd4;
+  font:
+    500 5.1cqw/1.65 M, "Mona Sans",
+    "Microsoft Yahei";
+  margin: 3cqw 0 0;
+}
+.turn {
+  position: relative;
+}
+.turn:before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.hint {
+  left: 0;
+  font-size: 13px;
+  color: #5a5853;
+}
+.back .strip {
+  padding-inline: 0;
+}
+.links {
+  flex-wrap: wrap;
+  gap: 12px clamp(16px, 3vw, 36px);
+}
+@media(max-width:900px){
+  .hint {
+    top: calc(100% + 20px);
+  }
+  .intro {
+    gap: 78px;
+  }
+  aside {
+    width: min(76%, 300px);
+  }
+  .label {
+    font-size: 13px;
+  }
+  .links {
+    font-size: 14px;
+    gap: 12px 18px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .headline {
+    font-size: clamp(22px, 7.25vw, 41px);
+  }
+}
+@media(max-width:480px){
+  .back p {
+    font-size: 5.45cqw;
+  }
+  .links a {
+    padding: 10px 0;
+  }
+  aside {
+    width: 79%;
+  }
+  .intro {
+    padding-top: 90px;
+  }
+}
+@media(max-width:370px){
+  .links {
+    gap: 10px;
+    font-size: 13px;
+  }
+  aside {
+    width: 82%;
+  }
+}
+/* Shift the whole badge, keeping the swing pivot and the text column intact. */
+@media (min-width: 901px) {
+  .intro > aside { left: clamp(-36px, -2.25vw, -20px); }
+}
+.headline{font-weight:700}
+.embedded{scroll-margin-top:var(--header-h);line-height:normal}
+@media(prefers-reduced-motion:no-preference){
+ .intro:not(.embedded) aside,.embedded.enter aside {animation:hang .85s ease-out backwards}
+ .intro:not(.embedded) article > *,.embedded.enter article > * {animation:arrive .55s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:var(--wait,60ms)}
+ .headline{--wait:110ms} article p{--wait:180ms}.schools{--wait:230ms}.links{--wait:275ms}
+}
+@keyframes hang{from{opacity:0;translate:0 -26px;rotate:-5deg}45%{opacity:1;translate:0 0;rotate:2deg}75%{rotate:-.65deg}to{rotate:0deg}}
+@keyframes arrive{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+</style>
+<script>
+ import '@/scripts/profile.js';
+</script>

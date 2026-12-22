@@ -14,6 +14,7 @@ export const siteConfig = {
   socialImage: sitePath("migo-share.webp"),
   email: "2407856328@qq.com",
   phone: "13600320101",
+  about: { label: "了解 Migo", href: sitePath("about/") },
   action: { label: "联系 Migo", href: sitePath("contact/") },
   socials: [{ label: "GitHub", href: "https://github.com/Migo1203" }],
 };

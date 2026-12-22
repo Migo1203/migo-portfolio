@@ -7,6 +7,7 @@ import { outbound } from "@/lib/links";
 import { socialIcon } from "@/lib/socials";
 
 const path = Astro.url.pathname;
+const action = path === sitePath() ? siteConfig.about : siteConfig.action;
 ---
 
 <dialog id="menu" class="menu on-ink" aria-label="菜单">
@@ -32,7 +33,7 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
     <div class="menu-foot grid gap-6 py-8 sm:grid-cols-2">
-      <a href={siteConfig.action.href} class="display display-sm link-under justify-self-start">{siteConfig.action.label}</a>
+      <a href={action.href} class="display display-sm link-under justify-self-start">{action.label}</a>
       <ul class="flex flex-wrap gap-3 sm:justify-end">
         {
           siteConfig.socials.map((social) => (

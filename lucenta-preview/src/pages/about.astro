@@ -1,0 +1,146 @@
+---
+import AboutIntro from '@/components/AboutIntro.astro';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>关于 Migo — 王朗乾</title>
+    <link rel="stylesheet" href="about.css" />
+  <style is:inline>
+@view-transition {navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style></head>
+  <body>
+    <header>
+      <a class="logo" href="../">Migo</a>
+      <nav id="nav">
+        <a href="../">首页</a
+        ><a href="../projects/"
+          >Projects</a
+        ><a href="#about" aria-current="page">About</a
+        ><a href="../contact/"
+          >Contact</a
+        >
+      </nav>
+      <a class="cta" href="../contact/"
+        >联系 Migo</a
+      ><button
+        id="menu"
+        aria-label="菜单"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main>
+      <AboutIntro />
+
+      <section class="practice" id="practice">
+        <div>
+          <div class="label">Practice　 /　 设计实践</div>
+          <h2>我怎么<br />做设计<span>。</span></h2>
+        </div>
+        <div class="steps">
+          <details open>
+            <summary>从产品到场景</summary>
+            <p>
+              一盏灯适合放在哪里？一只音箱有多小？做 NED
+              时，我把灯放进房间里看氛围。做小度时，我让音箱和书本、铅笔一起入画，给大小一个参照。
+            </p>
+          </details>
+          <details>
+            <summary>从商品图到整套视觉</summary>
+            <p>
+              商品主图让人认出产品，附图解释使用方式，A+
+              页面再展开细节。有一次做小度音箱，两张图换了标题，画面却几乎一样。现在我会把标题遮起来，看每张图能不能讲清不同的事。
+            </p>
+          </details>
+          <details>
+            <summary>我和 AI 的分工</summary>
+            <p>
+              做小度音箱时，我用手机拍下实物，再用 AI 尝试不同的场景。我会对照照片检查网孔、按键和接口，选好素材后，自己在 Photoshop 里排出完整的详情页。
+            </p>
+          </details>
+          <details>
+            <summary>从静态画面到网页</summary>
+            <p>
+              有人想从头看完一个项目，也有人只想看商品图。我给 NED
+              和小度的长页面加了章节导航，用数字和短线标出位置，给画面多留一点空间。
+            </p>
+          </details>
+        </div>
+        <div class="tools">
+          <div class="label">Toolkit　 /　 常用工具</div>
+          <dl>
+            <div>
+              <dt>Photoshop</dt>
+              <dd>素材合成与局部修整</dd>
+            </div>
+            <div>
+              <dt>Figma</dt>
+              <dd>视觉排版与 SVG 编辑</dd>
+            </div>
+            <div>
+              <dt>生成式 AI</dt>
+              <dd>试构图、光影与场景</dd>
+            </div>
+            <div>
+              <dt>Codex</dt>
+              <dd>网页实现与交互调试</dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd>保存版本与发布网站</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="work">
+        <div class="label">Selected work　 /　 精选作品</div>
+        <div class="projects">
+          <a href="../projects/ned/"
+            ><div>
+              <img
+                width="2560"
+                height="1440"
+                src="ned.webp"
+                alt="NED Eric Lamp 氛围灯案例封面"
+              />
+            </div>
+            <h3>NED 氛围灯 <span>↗</span></h3>
+            <p>Amazon 商品图与 A+ 内容设计</p></a
+          >
+          <a href="../projects/xiaodu/"
+            ><div>
+              <img
+                width="1664"
+                height="936"
+                src="xiaodu.webp"
+                alt="小度智能音箱随身版案例封面"
+              />
+            </div>
+            <h3>小度随身音箱 <span>↗</span></h3>
+            <p>产品场景、海报与详情页设计</p></a
+          >
+        </div>
+      </section>
+    <section id="resume" aria-labelledby="resume-title"><div><div class="label" id="resume-title">Résumé　 /　 简历下载</div><h2>我的简历<span>。</span></h2></div><div><a class="getpdf" href="王朗乾-跨境电商视觉设计.pdf" download="王朗乾-跨境电商视觉设计.pdf" aria-label="下载王朗乾-跨境电商视觉设计.pdf"><strong>跨境电商视觉设计</strong><small>PDF · 1 页</small><b aria-hidden="true">↓</b></a><a class="getpdf" href="王朗乾-AIGC视觉设计.pdf" download="王朗乾-AIGC视觉设计.pdf" aria-label="下载王朗乾-AIGC视觉设计.pdf"><strong>AIGC 视觉设计</strong><small>PDF · 1 页</small><b aria-hidden="true">↓</b></a></div></section></main>
+    <footer>
+      <div>
+        <div class="label">Contact　 /　 联系方式</div>
+        <h2>聊聊设计<span>。</span></h2>
+        <p>我正在寻找深圳的视觉设计与 AIGC 相关机会。</p>
+      </div>
+      <div class="actions">
+        <a href="../contact/"
+          >联系 Migo ↗</a
+        ><a href="#about">回到顶部 ↑</a>
+      </div>
+    </footer>
+    <script is:inline src="about.js"></script>
+  </body>
+</html>
