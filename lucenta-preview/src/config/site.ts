@@ -22,6 +22,7 @@ export const siteConfig = {
 export const navigation = [
   { label: "首页", href: sitePath() },
   { label: "Projects", href: sitePath("projects/") },
+  { label: "About", href: siteConfig.about.href },
   { label: "Contact", href: siteConfig.action.href },
 ];
 
